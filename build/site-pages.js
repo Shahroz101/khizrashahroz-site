@@ -854,6 +854,12 @@ function refreshExternalChrome(DIST, slug) {
     .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer())
     .replace(/\/css\/styles\.css\?v=\d+/, "/css/styles.css?v=13")
     .replace(/\/js\/main\.js\?v=\d+/, "/js/main.js?v=3");
+  if (!html.includes('name="p:domain_verify"')) {
+    html = html.replace(
+      /(<meta name="viewport"[^>]*>)/,
+      '$1\n<meta name="p:domain_verify" content="87038bb0bacea121d498d6e5fa116a58"/>'
+    );
+  }
   fs.writeFileSync(file, html);
 }
 

@@ -314,6 +314,7 @@ function page({ title, description, canonical, current = "", body, image = SITE.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="87038bb0bacea121d498d6e5fa116a58"/>
 <script>document.documentElement.classList.add('js')</script>
 <title>${title}</title>
 <meta name="description" content="${escapeAttr(description)}">

@@ -66,6 +66,9 @@ const christmasDessertArticle = require("./article-christmas-dessert-ideas.js");
 const newYearsEveArticle = require("./article-new-years-eve-decor-ideas.js");
 const friendsgivingArticle = require("./article-festive-friendsgiving-decor-ideas.js");
 const mudroomArticle = require("./article-diy-mudroom-ideas.js");
+const bohoArticle = require("./article-boho-christmas-decor-ideas.js");
+const centerpieceArticle = require("./article-christmas-table-centerpiece-ideas.js");
+const dinnerArticle = require("./article-christmas-dinner-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3069,6 +3072,30 @@ const longFormPosts = [
     excerpt: "Fifty-eight mudroom ideas, from a single peg rail to full built-ins, with the hook spacing, bench depths and wipe-clean finishes that make them work.",
     alt: "A white coastal mudroom locker with basket cubbies, hooks and sandal storage beside a beach door", image: "/images/diy-mudroom-ideas/hero.jpg",
     bodyHtml: mudroomArticle.body,
+  },
+  {
+    slug: "boho-christmas-decor-ideas",
+    title: "31 Boho Christmas Decor Ideas That Add Warmth Without Looking Beige",
+    category: "Holidays", readingTime: "14 min read", date: "November 1, 2026",
+    excerpt: "Thirty-one boho Christmas ideas, from macram\u00e9 trees to pampas mantels, with the texture rules that keep a neutral room warm.",
+    alt: "A boho living room with a decorated tree, macrame wall hanging, pampas in a terracotta vase and candles on a wood tray", image: "/images/boho-christmas-decor-ideas/hero.jpg",
+    bodyHtml: bohoArticle.body,
+  },
+  {
+    slug: "christmas-table-centerpiece-ideas",
+    title: "28 Christmas Table Centerpiece Ideas That Won't Block the Conversation",
+    category: "Holidays", readingTime: "13 min read", date: "November 1, 2026",
+    excerpt: "Twenty-eight Christmas centerpieces, from hurricanes and garlands to tiny villages, with the heights and safety tips that work at dinner.",
+    alt: "Six white taper candles in brass holders at the end of a pine garland with string lights and pinecones", image: "/images/christmas-table-centerpiece-ideas/hero.jpg",
+    bodyHtml: centerpieceArticle.body,
+  },
+  {
+    slug: "christmas-dinner-ideas",
+    title: "29 Christmas Dinner Ideas for Mains, Sides, Starters and Desserts",
+    category: "Entertaining", readingTime: "15 min read", date: "November 1, 2026",
+    excerpt: "Twenty-nine Christmas dinner ideas with a View Recipe link for each, plus the make-ahead and temperature tips that keep the day calm.",
+    alt: "Sliced honey-glazed turkey breast with rosemary sprigs and orange slices in a white baking dish", image: "/images/christmas-dinner-ideas/hero.jpg",
+    bodyHtml: dinnerArticle.body,
   },
 ];
 

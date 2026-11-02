@@ -69,6 +69,10 @@ const mudroomArticle = require("./article-diy-mudroom-ideas.js");
 const bohoArticle = require("./article-boho-christmas-decor-ideas.js");
 const centerpieceArticle = require("./article-christmas-table-centerpiece-ideas.js");
 const dinnerArticle = require("./article-christmas-dinner-ideas.js");
+const whiteArticle = require("./article-white-christmas-decor-ideas.js");
+const wrappingArticle = require("./article-christmas-wrapping-paper-ideas.js");
+const xmasEntrywayArticle = require("./article-christmas-entryway-ideas.js");
+const cocoaArticle = require("./article-festive-hot-cocoa-bar-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3096,6 +3100,38 @@ const longFormPosts = [
     excerpt: "Twenty-nine Christmas dinner ideas with a View Recipe link for each, plus the make-ahead and temperature tips that keep the day calm.",
     alt: "Sliced honey-glazed turkey breast with rosemary sprigs and orange slices in a white baking dish", image: "/images/christmas-dinner-ideas/hero.jpg",
     bodyHtml: dinnerArticle.body,
+  },
+  {
+    slug: "white-christmas-decor-ideas",
+    title: "27 White Christmas Decor Ideas That Feel Warm, Not Cold",
+    category: "Holidays", readingTime: "13 min read", date: "November 3, 2026",
+    excerpt: "Twenty-seven white and cream Christmas ideas, from flocked trees to mantels and gifts, with the texture and lighting tricks that keep them warm.",
+    alt: "Flocked tree with champagne ornaments, snowflakes and ribbon", image: "/images/white-christmas-decor-ideas/hero.jpg",
+    bodyHtml: whiteArticle.body,
+  },
+  {
+    slug: "christmas-wrapping-paper-ideas",
+    title: "24 Christmas Wrapping Paper Ideas That Make Every Gift Look Styled",
+    category: "Holidays", readingTime: "12 min read", date: "November 3, 2026",
+    excerpt: "Twenty-four wrapping paper and ribbon pairings, from classic red and green to blue toile and kraft, with the details that make gifts look styled.",
+    alt: "Wrapping table with holly paper, ribbon spools and scissors", image: "/images/christmas-wrapping-paper-ideas/hero.jpg",
+    bodyHtml: wrappingArticle.body,
+  },
+  {
+    slug: "christmas-entryway-ideas",
+    title: "30 Christmas Entryway Ideas That Welcome Guests Without Blocking the Door",
+    category: "Entryway", readingTime: "14 min read", date: "November 3, 2026",
+    excerpt: "Thirty Christmas entryway ideas, from wreaths and porch trees to consoles, benches and stairs, with the measurements that make them work.",
+    alt: "Front door framed with a lit garland and red berries", image: "/images/christmas-entryway-ideas/hero.jpg",
+    bodyHtml: xmasEntrywayArticle.body,
+  },
+  {
+    slug: "festive-hot-cocoa-bar-ideas",
+    title: "22 Festive Hot Cocoa Bar Ideas for Parties, Movie Nights and Small Counters",
+    category: "Entertaining", readingTime: "12 min read", date: "November 3, 2026",
+    excerpt: "Twenty-two hot cocoa bar ideas, from a single tray to carts, dispensers and slow cookers, with the details that keep guests happy.",
+    alt: "Black and wood rolling cart styled as a Christmas cocoa bar", image: "/images/festive-hot-cocoa-bar-ideas/hero.jpg",
+    bodyHtml: cocoaArticle.body,
   },
 ];
 

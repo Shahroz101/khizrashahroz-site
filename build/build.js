@@ -73,6 +73,7 @@ const whiteArticle = require("./article-white-christmas-decor-ideas.js");
 const wrappingArticle = require("./article-christmas-wrapping-paper-ideas.js");
 const xmasEntrywayArticle = require("./article-christmas-entryway-ideas.js");
 const cocoaArticle = require("./article-festive-hot-cocoa-bar-ideas.js");
+const outdoorXmasArticle = require("./article-christmas-outdoor-decor-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3132,6 +3133,14 @@ const longFormPosts = [
     excerpt: "Twenty-two hot cocoa bar ideas, from a single tray to carts, dispensers and slow cookers, with the details that keep guests happy.",
     alt: "Black and wood rolling cart styled as a Christmas cocoa bar", image: "/images/festive-hot-cocoa-bar-ideas/hero.jpg",
     bodyHtml: cocoaArticle.body,
+  },
+  {
+    slug: "christmas-outdoor-decor-ideas",
+    title: "22 Christmas Outdoor Decor Ideas That Survive Wind, Snow and Rain",
+    category: "Holidays", readingTime: "12 min read", date: "November 6, 2026",
+    excerpt: "Twenty-two outdoor Christmas ideas, from doors and porch rails to planters, yard displays and patios, with the anchoring and lighting tips that last.",
+    alt: "Black front door framed with berry garland, wreath and red poinsettias", image: "/images/christmas-outdoor-decor-ideas/hero.jpg",
+    bodyHtml: outdoorXmasArticle.body,
   },
 ];
 

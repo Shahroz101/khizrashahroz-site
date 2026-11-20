@@ -74,6 +74,9 @@ const wrappingArticle = require("./article-christmas-wrapping-paper-ideas.js");
 const xmasEntrywayArticle = require("./article-christmas-entryway-ideas.js");
 const cocoaArticle = require("./article-festive-hot-cocoa-bar-ideas.js");
 const outdoorXmasArticle = require("./article-christmas-outdoor-decor-ideas.js");
+const springDecor2027Article = require("./article-spring-decor-ideas-2027.js");
+const cozyWinterDecorArticle = require("./article-cozy-winter-decor-ideas.js");
+const smallOfficeWomenArticle = require("./article-small-home-office-ideas-for-women.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3141,6 +3144,30 @@ const longFormPosts = [
     excerpt: "Twenty-two outdoor Christmas ideas, from doors and porch rails to planters, yard displays and patios, with the anchoring and lighting tips that last.",
     alt: "Black front door framed with berry garland, wreath and red poinsettias", image: "/images/christmas-outdoor-decor-ideas/hero.jpg",
     bodyHtml: outdoorXmasArticle.body,
+  },
+  {
+    slug: "spring-decor-ideas-2027",
+    title: "35 Spring Decor Ideas for 2027 That Feel Fresh, Not Fussy",
+    category: "Seasonal", readingTime: "16 min read", date: "November 20, 2026",
+    excerpt: "Thirty-five spring decor ideas, from sheer curtains and tulips to bedrooms, kitchens, entries and tables, with the sizes and care tips that keep them fresh.",
+    alt: "Bright living room with sheer curtains, a pastel sofa and tulips", image: "/images/spring-decor-ideas-2027/hero.jpg",
+    bodyHtml: springDecor2027Article.body,
+  },
+  {
+    slug: "cozy-winter-decor-ideas",
+    title: "22 Cozy Winter Decor Ideas That Make Your Home Feel Warmer",
+    category: "Seasonal", readingTime: "12 min read", date: "November 20, 2026",
+    excerpt: "Twenty-two cozy winter ideas, from lamps and candles to throws, rugs and shelves, with the lighting and safety tips that make a room warmer.",
+    alt: "Living room with a fireplace, cream sofas and a wood coffee table", image: "/images/cozy-winter-decor-ideas/hero.jpg",
+    bodyHtml: cozyWinterDecorArticle.body,
+  },
+  {
+    slug: "small-home-office-ideas-for-women",
+    title: "31 Small Home Office Ideas for Women That Look Good and Work Hard",
+    category: "Home Office", readingTime: "15 min read", date: "November 20, 2026",
+    excerpt: "Thirty-one small home office ideas, from pink desks to closets and built-ins, with the measurements that make a compact workspace work.",
+    alt: "White desk by a window with a vase of pink peonies", image: "/images/small-home-office-ideas-for-women/hero.jpg",
+    bodyHtml: smallOfficeWomenArticle.body,
   },
 ];
 

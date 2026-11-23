@@ -77,6 +77,13 @@ const outdoorXmasArticle = require("./article-christmas-outdoor-decor-ideas.js")
 const springDecor2027Article = require("./article-spring-decor-ideas-2027.js");
 const cozyWinterDecorArticle = require("./article-cozy-winter-decor-ideas.js");
 const smallOfficeWomenArticle = require("./article-small-home-office-ideas-for-women.js");
+const nookArticle = require("./article-breakfast-nook-ideas.js");
+const farmSpringArticle = require("./article-breezy-farmhouse-spring-decor-ideas.js");
+const consoleSpringArticle = require("./article-spring-console-table-ideas.js");
+const entryEyArticle = require("./article-spring-entryway-ideas.js");
+const frontDoorSpringArticle = require("./article-spring-front-door-ideas.js");
+const livingSpringArticle = require("./article-spring-living-room-decor-ideas.js");
+const porchSpringArticle = require("./article-spring-porch-decor-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3168,6 +3175,62 @@ const longFormPosts = [
     excerpt: "Thirty-one small home office ideas, from pink desks to closets and built-ins, with the measurements that make a compact workspace work.",
     alt: "White desk by a window with a vase of pink peonies", image: "/images/small-home-office-ideas-for-women/hero.jpg",
     bodyHtml: smallOfficeWomenArticle.body,
+  },
+  {
+    slug: "breakfast-nook-ideas",
+    title: "33 Breakfast Nook Ideas That Make a Small Corner Feel Like a Cafe",
+    category: "Dining Room", readingTime: "15 min read", date: "November 23, 2026",
+    excerpt: "Thirty-three breakfast nook ideas, from curved benches and window seats to paneling and pendants, with the sizes that make a small corner work.",
+    alt: "Bay window nook with sheer curtains and a round table", image: "/images/breakfast-nook-ideas/hero.jpg",
+    bodyHtml: nookArticle.body,
+  },
+  {
+    slug: "breezy-farmhouse-spring-decor-ideas",
+    title: "37 Breezy Farmhouse Spring Decor Ideas for Every Room",
+    category: "Seasonal", readingTime: "16 min read", date: "November 23, 2026",
+    excerpt: "Thirty-seven farmhouse spring decor ideas, from slipcovered sofas and tulip pitchers to porches, bedrooms and bathrooms, with tips that keep the flowers fresh.",
+    alt: "White slipcovered sofa with pink pillows and open wood shelves", image: "/images/breezy-farmhouse-spring-decor-ideas/hero.jpg",
+    bodyHtml: farmSpringArticle.body,
+  },
+  {
+    slug: "spring-console-table-ideas",
+    title: "28 Spring Console Table Styling Ideas for a Fresh Entryway",
+    category: "Entryway", readingTime: "13 min read", date: "November 23, 2026",
+    excerpt: "Twenty-eight spring console table ideas, from twin tulip vases and blossom branches to lamps, mirrors and trays, with the sizes that make a console look styled.",
+    alt: "Black console with two white vases of tulips and blossom branches below a round mirror", image: "/images/spring-console-table-ideas/hero.jpg",
+    bodyHtml: consoleSpringArticle.body,
+  },
+  {
+    slug: "spring-entryway-ideas",
+    title: "36 Spring Entryway Ideas That Make Coming Home Feel Fresh",
+    category: "Entryway", readingTime: "16 min read", date: "November 23, 2026",
+    excerpt: "Thirty-six spring entryway ideas, from consoles and mirrors to benches, hook rails, baskets and stair rails, with the sizes and tips that keep an entry working.",
+    alt: "Console with tulip vases, a round mirror, bunnies and string lights", image: "/images/spring-entryway-ideas/hero.jpg",
+    bodyHtml: entryEyArticle.body,
+  },
+  {
+    slug: "spring-front-door-ideas",
+    title: "30 Spring Front Door Ideas That Make a Strong First Impression",
+    category: "Outdoor", readingTime: "14 min read", date: "November 23, 2026",
+    excerpt: "Thirty spring front door ideas, from wreaths and baskets to bows, swags and garlands, with the sizes and hanging tips that last all season.",
+    alt: "Sage green door with a rose and lavender wreath", image: "/images/spring-front-door-ideas/hero.jpg",
+    bodyHtml: frontDoorSpringArticle.body,
+  },
+  {
+    slug: "spring-living-room-decor-ideas",
+    title: "29 Spring Living Room Decor Ideas That Brighten a Room Without a Big Budget",
+    category: "Living Room", readingTime: "14 min read", date: "November 23, 2026",
+    excerpt: "Twenty-nine spring living room ideas, from pastel pillows and florals to coffee table trays, gallery walls and rugs, with simple swaps that cost little.",
+    alt: "White sofa with pink and blue pillows and a bouquet on a wood table", image: "/images/spring-living-room-decor-ideas/hero.jpg",
+    bodyHtml: livingSpringArticle.body,
+  },
+  {
+    slug: "spring-porch-decor-ideas",
+    title: "25 Spring Porch Decor Ideas That Welcome Guests and Survive the Weather",
+    category: "Outdoor", readingTime: "13 min read", date: "November 23, 2026",
+    excerpt: "Twenty-five spring porch ideas, from wreaths and rockers to hanging baskets, swings and herb ladders, with the weatherproof tips that last all season.",
+    alt: "Light blue door with a tulip wreath and ribbon streamers above pots of spring bulbs", image: "/images/spring-porch-decor-ideas/hero.jpg",
+    bodyHtml: porchSpringArticle.body,
   },
 ];
 

@@ -84,6 +84,10 @@ const entryEyArticle = require("./article-spring-entryway-ideas.js");
 const frontDoorSpringArticle = require("./article-spring-front-door-ideas.js");
 const livingSpringArticle = require("./article-spring-living-room-decor-ideas.js");
 const porchSpringArticle = require("./article-spring-porch-decor-ideas.js");
+const babyClosetArticle = require("./article-baby-closet-organization-ideas.js");
+const babyGirlNurseryArticle = require("./article-baby-girl-nursery-ideas.js");
+const babyWardrobeArticle = require("./article-baby-girl-nursery-wardrobe-ideas.js");
+const bathTrayArticle = require("./article-bathroom-tray-decor-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3231,6 +3235,38 @@ const longFormPosts = [
     excerpt: "Twenty-five spring porch ideas, from wreaths and rockers to hanging baskets, swings and herb ladders, with the weatherproof tips that last all season.",
     alt: "Light blue door with a tulip wreath and ribbon streamers above pots of spring bulbs", image: "/images/spring-porch-decor-ideas/hero.jpg",
     bodyHtml: porchSpringArticle.body,
+  },
+  {
+    slug: "baby-closet-organization-ideas",
+    title: "28 Baby Closet Organization Ideas That Keep Up With Every Growth Spurt",
+    category: "Nursery", readingTime: "14 min read", date: "December 2, 2026",
+    excerpt: "Twenty-eight baby closet organization ideas, from size dividers and double rods to bins, baskets and drawer grids, that keep up as she grows.",
+    alt: "A nursery closet rod hung with color-coded baby clothes under rainbow dividers labeled by month, from newborn to 18 months, with a crib visible nearby.", image: "/images/baby-closet-organization-ideas/hero.jpg",
+    bodyHtml: babyClosetArticle.body,
+  },
+  {
+    slug: "baby-girl-nursery-ideas",
+    title: "37 Baby Girl Nursery Ideas With Safe, Beautiful Details",
+    category: "Nursery", readingTime: "16 min read", date: "December 2, 2026",
+    excerpt: "Thirty-seven baby girl nursery ideas, from floral wallpaper and canopies to murals, themes and storage, with the safety details that matter.",
+    alt: "A pink floral nursery with a rattan pendant light, a white crib with pink ribbon bedding, a cream armchair, and a gallery wall reading baby above the dresser.", image: "/images/baby-girl-nursery-ideas/hero.jpg",
+    bodyHtml: babyGirlNurseryArticle.body,
+  },
+  {
+    slug: "baby-girl-nursery-wardrobe-ideas",
+    title: "41 Baby Girl Nursery Wardrobe Ideas That Are Cute, Safe and Practical",
+    category: "Nursery", readingTime: "17 min read", date: "December 2, 2026",
+    excerpt: "Forty-one baby girl nursery wardrobe and closet ideas, from painted armoires to built-ins and dressers, with the anchoring and storage tips that matter.",
+    alt: "A pink vintage-style wardrobe stands open with a mirrored door, folded clothes, and drawers labeled hats, gloves, socks, and shoes.", image: "/images/baby-girl-nursery-wardrobe-ideas/hero.jpg",
+    bodyHtml: babyWardrobeArticle.body,
+  },
+  {
+    slug: "bathroom-tray-decor-ideas",
+    title: "36 Bathroom Tray Decor Ideas That Look Styled and Stay Functional",
+    category: "Bathroom", readingTime: "15 min read", date: "December 2, 2026",
+    excerpt: "Thirty-six bathroom tray decor ideas, from marble and woven trays to candles, bottles and wrapped soap, with the upkeep tips that keep them tidy.",
+    alt: "Two amber glass pump bottles labeled hand soap and hand lotion sit on a small wood riser tray next to a potted plant and a round wood mirror.", image: "/images/bathroom-tray-decor-ideas/hero.jpg",
+    bodyHtml: bathTrayArticle.body,
   },
 ];
 

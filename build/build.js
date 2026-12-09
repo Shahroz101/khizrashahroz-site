@@ -88,6 +88,16 @@ const babyClosetArticle = require("./article-baby-closet-organization-ideas.js")
 const babyGirlNurseryArticle = require("./article-baby-girl-nursery-ideas.js");
 const babyWardrobeArticle = require("./article-baby-girl-nursery-wardrobe-ideas.js");
 const bathTrayArticle = require("./article-bathroom-tray-decor-ideas.js");
+const vdayDecorArticle = require("./article-valentines-day-decor-ideas.js");
+const vdayBedroomArticle = require("./article-valentines-bedroom-decor-ideas.js");
+const vdayPicnicArticle = require("./article-valentines-day-picnic-ideas.js");
+const vdayGiftBasketArticle = require("./article-valentines-day-gift-basket-ideas.js");
+const vdayPicnicFoodArticle = require("./article-valentines-day-picnic-food-ideas.js");
+const vdayDessertArticle = require("./article-valentines-day-dessert-ideas.js");
+const vdayDessertBoardArticle = require("./article-valentines-day-dessert-board-ideas.js");
+const porchSwingArticle = require("./article-spring-porch-swing-decor-ideas.js");
+const springDiningArticle = require("./article-spring-dining-room-decor-ideas.js");
+const bohoSpringArticle = require("./article-boho-spring-home-decor-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3267,6 +3277,86 @@ const longFormPosts = [
     excerpt: "Thirty-six bathroom tray decor ideas, from marble and woven trays to candles, bottles and wrapped soap, with the upkeep tips that keep them tidy.",
     alt: "Two amber glass pump bottles labeled hand soap and hand lotion sit on a small wood riser tray next to a potted plant and a round wood mirror.", image: "/images/bathroom-tray-decor-ideas/hero.jpg",
     bodyHtml: bathTrayArticle.body,
+  },
+  {
+    slug: "valentines-day-decor-ideas",
+    title: "17 Valentine's Day Decor Ideas That Feel Romantic, Not Cheesy",
+    category: "Holidays", readingTime: "7 min read", date: "December 9, 2026",
+    excerpt: "Seventeen Valentine's Day decor ideas, from one strong entry arrangement and candlelit tables to cocoa bars, paper hearts and gift bouquets, with the safety notes that keep it cozy.",
+    alt: "A console table with a round mirror, a basket of pink roses, and a heart tag garland.", image: "/images/valentines-day-decor-ideas/hero.jpg",
+    bodyHtml: vdayDecorArticle.body,
+  },
+  {
+    slug: "valentines-bedroom-decor-ideas",
+    title: "18 Valentine's Bedroom Decor Ideas for a Romantic Night at Home",
+    category: "Bedroom", readingTime: "8 min read", date: "December 9, 2026",
+    excerpt: "Eighteen Valentine's bedroom decor ideas, from safe candle groupings and petal trails to string-light hearts, layered pillows and a breakfast tray, with the safety rules for each.",
+    alt: "A rustic wood trunk at the foot of a bed holding a vase of red roses and a cluster of lit candles at different heights.", image: "/images/valentines-bedroom-decor-ideas/hero.jpg",
+    bodyHtml: vdayBedroomArticle.body,
+  },
+  {
+    slug: "valentines-day-picnic-ideas",
+    title: "25 Valentine's Day Picnic Ideas That Actually Hold Up Outdoors",
+    category: "Entertaining", readingTime: "10 min read", date: "December 9, 2026",
+    excerpt: "Twenty-five Valentine's Day picnic ideas, from gingham blankets and golden-hour spreads to beach, tent, rooftop and stargazing setups, with the wind, light and safety tips that make them work.",
+    alt: "A red and white gingham picnic blanket with a heart shaped box of chocolates, red roses, and chocolate dipped strawberries.", image: "/images/valentines-day-picnic-ideas/hero.jpg",
+    bodyHtml: vdayPicnicArticle.body,
+  },
+  {
+    slug: "valentines-day-gift-basket-ideas",
+    title: "16 Valentine's Day Gift Basket Ideas That Don't Look Store-Bought",
+    category: "Holidays", readingTime: "7 min read", date: "December 9, 2026",
+    excerpt: "Sixteen Valentine's Day gift basket ideas, from wine and chocolate to cocoa, spa, movie night, baking kits and stationery, with packing tips that make each one look made, not bought.",
+    alt: "A wicker basket holds a bottle of wine, a teddy bear, a mug, and wrapped chocolates tied with a red bow.", image: "/images/valentines-day-gift-basket-ideas/hero.jpg",
+    bodyHtml: vdayGiftBasketArticle.body,
+  },
+  {
+    slug: "valentines-day-picnic-food-ideas",
+    title: "17 Valentine's Day Picnic Food Ideas for a Romantic Outdoor Date",
+    category: "Entertaining", readingTime: "7 min read", date: "December 9, 2026",
+    excerpt: "Seventeen Valentine's Day picnic food ideas, from heart pizzas and caprese skewers to strawberry desserts and red velvet cupcakes, with the make-ahead and cooler tips that keep them safe.",
+    alt: "Heart-shaped mini pizzas topped with pepperoni, mozzarella, and fresh basil.", image: "/images/valentines-day-picnic-food-ideas/hero.jpg",
+    bodyHtml: vdayPicnicFoodArticle.body,
+  },
+  {
+    slug: "valentines-day-dessert-ideas",
+    title: "22 Valentine's Day Dessert Ideas to Sweeten Your Celebration",
+    category: "Entertaining", readingTime: "9 min read", date: "December 9, 2026",
+    excerpt: "Twenty-two Valentine's Day dessert ideas, from heart cookies and cheesecake bars to mousse parfaits, meringue kisses and macarons, with the bake-ahead and storage tips for each.",
+    alt: "A white plate piled with heart-shaped chocolate chip cookies topped with pink icing hearts.", image: "/images/valentines-day-dessert-ideas/hero.jpg",
+    bodyHtml: vdayDessertArticle.body,
+  },
+  {
+    slug: "valentines-day-dessert-board-ideas",
+    title: "23 Valentine's Day Dessert Board Ideas for a Sweet Celebration",
+    category: "Entertaining", readingTime: "10 min read", date: "December 9, 2026",
+    excerpt: "Twenty-three Valentine's Day dessert board ideas, from chocolate-dipped fruit and brunch boards to fondue, s'mores, donut and macaron spreads, with the prep timing for each.",
+    alt: "A round board of chocolate dipped strawberries, marshmallows, blackberries, raspberries, and pretzels.", image: "/images/valentines-day-dessert-board-ideas/hero.jpg",
+    bodyHtml: vdayDessertBoardArticle.body,
+  },
+  {
+    slug: "spring-porch-swing-decor-ideas",
+    title: "30 Spring Porch Swing Decor Ideas for a Cozy, Colorful Porch",
+    category: "Outdoor", readingTime: "13 min read", date: "December 9, 2026",
+    excerpt: "Thirty spring porch swing decor ideas, from rose arches and pastel pillow palettes to hanging chairs, lemon trees and sheer curtains, with the hardware and safety checks that keep a swing secure.",
+    alt: "A mint green porch swing with floral pillows hangs under a white pergola covered in flowering vines, with a lush cottage garden and a watering can below.", image: "/images/spring-porch-swing-decor-ideas/hero.jpg",
+    bodyHtml: porchSwingArticle.body,
+  },
+  {
+    slug: "spring-dining-room-decor-ideas",
+    title: "30 Spring Dining Room Decor Ideas to Welcome the Season In",
+    category: "Dining Room", readingTime: "13 min read", date: "December 9, 2026",
+    excerpt: "Thirty spring dining room decor ideas, from low centerpieces, branches and taper candles to color-story tablescapes, chandeliers, painted furniture and sheer curtains, with the practical tips for each.",
+    alt: "A bright dining room with a round wood table set with a white vase of peach and pink roses under a woven rattan pendant light.", image: "/images/spring-dining-room-decor-ideas/hero.jpg",
+    bodyHtml: springDiningArticle.body,
+  },
+  {
+    slug: "boho-spring-home-decor-ideas",
+    title: "32 Boho Spring Home Decor Ideas That Feel Light, Not Cluttered",
+    category: "Seasonal", readingTime: "13 min read", date: "December 9, 2026",
+    excerpt: "Thirty-two boho spring home decor ideas, from woven trays and sage pillows to macram\u00e9 planters, dried arrangements, gallery walls and sunroom corners, with the limits that keep boho calm.",
+    alt: "A boho living room with a round carved wood coffee table, a cream sectional with blush pillows, a macrame wall hanging, and woven pendant lights.", image: "/images/boho-spring-home-decor-ideas/hero.jpg",
+    bodyHtml: bohoSpringArticle.body,
   },
 ];
 

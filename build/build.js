@@ -98,6 +98,9 @@ const vdayDessertBoardArticle = require("./article-valentines-day-dessert-board-
 const porchSwingArticle = require("./article-spring-porch-swing-decor-ideas.js");
 const springDiningArticle = require("./article-spring-dining-room-decor-ideas.js");
 const bohoSpringArticle = require("./article-boho-spring-home-decor-ideas.js");
+const wallMoldingArticle = require("./article-wall-molding-ideas.js");
+const budgetDividerArticle = require("./article-budget-friendly-room-divider-ideas.js");
+const roomDividerArticle = require("./article-room-divider-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3357,6 +3360,30 @@ const longFormPosts = [
     excerpt: "Thirty-two boho spring home decor ideas, from woven trays and sage pillows to macram\u00e9 planters, dried arrangements, gallery walls and sunroom corners, with the limits that keep boho calm.",
     alt: "A boho living room with a round carved wood coffee table, a cream sectional with blush pillows, a macrame wall hanging, and woven pendant lights.", image: "/images/boho-spring-home-decor-ideas/hero.jpg",
     bodyHtml: bohoSpringArticle.body,
+  },
+  {
+    slug: "wall-molding-ideas",
+    title: "19 Wall Molding Ideas That Make Plain Walls Look Custom",
+    category: "Wall Decor", readingTime: "8 min read", date: "December 13, 2026",
+    excerpt: "Nineteen wall molding ideas, from picture-frame panels and wainscoting to arches, limewash, geometric lines and niche shelves, with the sizing and paint rules that make trim look built in.",
+    alt: "Cream picture-frame molding behind a gray sofa with sconces and art", image: "/images/wall-molding-ideas/hero.jpg",
+    bodyHtml: wallMoldingArticle.body,
+  },
+  {
+    slug: "budget-friendly-room-divider-ideas",
+    title: "22 Budget-Friendly Room Divider Ideas You Can Set Up This Weekend",
+    category: "Decorating", readingTime: "9 min read", date: "December 13, 2026",
+    excerpt: "Twenty-two budget room divider ideas, from ceiling-track curtains and bead strings to shelves, folding screens and plant dividers, chosen for low cost and no damage to rental walls.",
+    alt: "Sheer and linen curtains on a ceiling track dividing a living room and dining area", image: "/images/budget-friendly-room-divider-ideas/hero.jpg",
+    bodyHtml: budgetDividerArticle.body,
+  },
+  {
+    slug: "room-divider-ideas",
+    title: "33 Room Divider Ideas That Split a Space Without Building a Wall",
+    category: "Decorating", readingTime: "14 min read", date: "December 13, 2026",
+    excerpt: "Thirty-three room divider ideas, from wood slats and folding screens to shelving, glass, curtains and doors, with the sizing, anchoring and light rules that decide whether a divider works.",
+    alt: "Floor-to-ceiling oak slat divider between a living area and dining table", image: "/images/room-divider-ideas/hero.jpg",
+    bodyHtml: roomDividerArticle.body,
   },
 ];
 

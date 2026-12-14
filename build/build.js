@@ -101,6 +101,11 @@ const bohoSpringArticle = require("./article-boho-spring-home-decor-ideas.js");
 const wallMoldingArticle = require("./article-wall-molding-ideas.js");
 const budgetDividerArticle = require("./article-budget-friendly-room-divider-ideas.js");
 const roomDividerArticle = require("./article-room-divider-ideas.js");
+const diyValentinesDecorArticle = require("./article-diy-valentines-day-decor-ideas.js");
+const valentinesBasketHimArticle = require("./article-valentines-gift-basket-ideas-for-him.js");
+const valentinesBasketHerArticle = require("./article-valentines-gift-basket-ideas-for-her.js");
+const valentinesCandyJarArticle = require("./article-valentines-candy-jar-gift-ideas.js");
+const valentinesFlowerBoxArticle = require("./article-valentines-flower-gift-box-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3384,6 +3389,46 @@ const longFormPosts = [
     excerpt: "Thirty-three room divider ideas, from wood slats and folding screens to shelving, glass, curtains and doors, with the sizing, anchoring and light rules that decide whether a divider works.",
     alt: "Floor-to-ceiling oak slat divider between a living area and dining table", image: "/images/room-divider-ideas/hero.jpg",
     bodyHtml: roomDividerArticle.body,
+  },
+  {
+    slug: "diy-valentines-day-decor-ideas",
+    title: "35 DIY Valentine's Day Decor Ideas You Can Make in a Weekend",
+    category: "Holidays", readingTime: "15 min read", date: "December 14, 2026",
+    excerpt: "Thirty-five DIY Valentine's Day decor ideas, from paper and felt garlands to balloon arches, photo displays, candle holders, wreaths and table styling, with the materials and tips for each.",
+    alt: "Pink and red paper hearts strung on twine with scissors, ribbon, and dried roses on a craft table", image: "/images/diy-valentines-day-decor-ideas/hero.jpg",
+    bodyHtml: diyValentinesDecorArticle.body,
+  },
+  {
+    slug: "valentines-gift-basket-ideas-for-him",
+    title: "15 Valentine's Gift Basket Ideas for Him He'll Actually Use",
+    category: "Holidays", readingTime: "6 min read", date: "December 14, 2026",
+    excerpt: "Fifteen Valentine's gift basket ideas for him, from grooming and self-care to coffee, cozy, travel, chocolate and date-night baskets, with what to put in each and how to pack it.",
+    alt: "Woven basket with tissue holding a bottle of cologne, an insulated tumbler, and wireless earbuds", image: "/images/valentines-gift-basket-ideas-for-him/hero.jpg",
+    bodyHtml: valentinesBasketHimArticle.body,
+  },
+  {
+    slug: "valentines-gift-basket-ideas-for-her",
+    title: "15 Valentine's Gift Basket Ideas for Her That Feel Personal",
+    category: "Holidays", readingTime: "6 min read", date: "December 14, 2026",
+    excerpt: "Fifteen Valentine's gift basket ideas for her, from spa and skincare baskets to cozy nights, tea, breakfast in bed and sweet treats, with what to pack and how to style each one.",
+    alt: "Pink basket with rose bath gel, lotion, soap, a loofah, and folded towels tied with a bow", image: "/images/valentines-gift-basket-ideas-for-her/hero.jpg",
+    bodyHtml: valentinesBasketHerArticle.body,
+  },
+  {
+    slug: "valentines-candy-jar-gift-ideas",
+    title: "17 Valentine's Candy Jar Gift Ideas You Can Fill in 10 Minutes",
+    category: "Holidays", readingTime: "7 min read", date: "December 14, 2026",
+    excerpt: "Seventeen Valentine's candy jar gift ideas, from conversation hearts and gummies to chocolate truffles, cake jars and candy bouquets, with the fill, tag and ribbon tips for each.",
+    alt: "Mason jar filled with pastel conversation hearts tied with a gingham ribbon and a heart tag", image: "/images/valentines-candy-jar-gift-ideas/hero.jpg",
+    bodyHtml: valentinesCandyJarArticle.body,
+  },
+  {
+    slug: "valentines-flower-gift-box-ideas",
+    title: "19 Valentine's Flower Gift Box Ideas That Say More Than a Bouquet",
+    category: "Holidays", readingTime: "8 min read", date: "December 14, 2026",
+    excerpt: "Nineteen Valentine's flower gift box ideas, from heart boxes and hat boxes to roses with chocolates, macarons, jewelry and full gift sets, with the packing and care tips for each.",
+    alt: "Cream heart-shaped box filled with pink roses, carnations, and pink macarons", image: "/images/valentines-flower-gift-box-ideas/hero.jpg",
+    bodyHtml: valentinesFlowerBoxArticle.body,
   },
 ];
 

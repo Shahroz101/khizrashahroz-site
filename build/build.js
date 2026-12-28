@@ -106,6 +106,27 @@ const valentinesBasketHimArticle = require("./article-valentines-gift-basket-ide
 const valentinesBasketHerArticle = require("./article-valentines-gift-basket-ideas-for-her.js");
 const valentinesCandyJarArticle = require("./article-valentines-candy-jar-gift-ideas.js");
 const valentinesFlowerBoxArticle = require("./article-valentines-flower-gift-box-ideas.js");
+const vdayBudgetBedroomArticle = require("./article-budget-friendly-valentines-bedroom-decor-ideas.js");
+const vdayBudgetDecorArticle = require("./article-budget-valentines-day-decor-ideas.js");
+const vdayTreatsArticle = require("./article-cute-valentines-day-treats-to-make.js");
+const vdayLastMinuteArticle = require("./article-last-minute-valentines-day-gift-ideas.js");
+const vdayPinkDecorArticle = require("./article-pink-valentines-day-decor-ideas.js");
+const vdayWrapTwineArticle = require("./article-pretty-valentines-day-gift-wrapping-ideas-with-twine-and-ribbon.js");
+const vdayRomanticBedroomArticle = require("./article-romantic-bedroom-surprise-decor-ideas.js");
+const vdayDinnerArticle = require("./article-romantic-valentines-day-dinner-ideas.js");
+const vdayCozyBedroomArticle = require("./article-valentines-day-bedroom-decor-ideas-for-a-cozy-room.js");
+const vdayBreakfastArticle = require("./article-valentines-day-breakfast-ideas.js");
+const vdayBrunchArticle = require("./article-valentines-day-brunch-ideas.js");
+const vdayCandleDinnerArticle = require("./article-valentines-day-candle-light-dinner-ideas.js");
+const vdayCraftArticle = require("./article-valentines-day-craft-ideas.js");
+const vdayDessertBoxArticle = require("./article-valentines-day-dessert-box-ideas.js");
+const vdayGiftBagArticle = require("./article-valentines-day-gift-bag-decor-ideas.js");
+const vdayGiftWrapArticle = require("./article-valentines-day-gift-wrapping-ideas.js");
+const vdayHeartDessertArticle = require("./article-valentines-day-heart-shaped-dessert-ideas.js");
+const vdayHeartFoodArticle = require("./article-valentines-day-heart-shaped-food-ideas.js");
+const vdayIndoorPicnicArticle = require("./article-valentines-day-indoor-picnic-ideas.js");
+const vdaySurpriseDecorArticle = require("./article-valentines-day-surprise-decor-ideas.js");
+const vdayTableDecorArticle = require("./article-valentines-day-table-decoration-ideas.js");
 const pergolaArticle = require("./article-pergola-ideas.js");
 const dessertBoardArticle = require("./article-dessert-board-ideas.js");
 const aboveCabinetArticle = require("./article-above-cabinet-decor-ideas.js");
@@ -3429,6 +3450,174 @@ const longFormPosts = [
     excerpt: "Nineteen Valentine's flower gift box ideas, from heart boxes and hat boxes to roses with chocolates, macarons, jewelry and full gift sets, with the packing and care tips for each.",
     alt: "Cream heart-shaped box filled with pink roses, carnations, and pink macarons", image: "/images/valentines-flower-gift-box-ideas/hero.jpg",
     bodyHtml: valentinesFlowerBoxArticle.body,
+  },
+  {
+    slug: "budget-friendly-valentines-bedroom-decor-ideas",
+    title: "21 Budget-Friendly Valentine's Bedroom Decor Ideas That Look Planned",
+    category: "Bedroom", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-one budget Valentine's bedroom decor ideas, from paper heart walls and ceiling garlands to wire hearts, petal hearts, glowing heart lights and breakfast trays.",
+    alt: "Wall mosaic of folded paper hearts in shades from pale pink to deep red above a bed", image: "/images/budget-friendly-valentines-bedroom-decor-ideas/hero.jpg",
+    bodyHtml: vdayBudgetBedroomArticle.body,
+  },
+  {
+    slug: "budget-valentines-day-decor-ideas",
+    title: "18 Valentine's Day Decor Ideas on a Budget That Look Expensive",
+    category: "Holidays", readingTime: "8 min read", date: "December 28, 2026",
+    excerpt: "Eighteen budget Valentine's Day decor ideas that look expensive, from felt heart curtains and honeycomb hearts to grocery roses, frosted jars, petal ornaments and entry table styling.",
+    alt: "Sheer curtain at a window with red felt hearts and strands of warm fairy lights", image: "/images/budget-valentines-day-decor-ideas/hero.jpg",
+    bodyHtml: vdayBudgetDecorArticle.body,
+  },
+  {
+    slug: "cute-valentines-day-treats-to-make",
+    title: "22 Cute Valentine's Day Treats to Make at Home",
+    category: "Entertaining", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-two cute Valentine's Day treats to make at home, from rice cereal pops and pretzel rods to truffles, fudge, cookies, blondies, pavlovas and heart donuts, with the technique and timing for each.",
+    alt: "Heart-shaped rice cereal treats on sticks, dipped in pink candy and covered in Valentine sprinkles", image: "/images/cute-valentines-day-treats-to-make/hero.jpg",
+    bodyHtml: vdayTreatsArticle.body,
+  },
+  {
+    slug: "last-minute-valentines-day-gift-ideas",
+    title: "9 Last-Minute Valentine's Day Gift Ideas You Can Put Together Today",
+    category: "Holidays", readingTime: "6 min read", date: "December 28, 2026",
+    excerpt: "Nine last-minute Valentine's Day gift ideas, from mini baskets, heart cakes and chocolate to love letters, coupon books, 52 reasons jars and dried flower bouquets, all doable in a day.",
+    alt: "Wicker basket with a red ribbon holding a bottle of pink sparkling wine, a box of chocolates, a candle, a teddy bear, and roses", image: "/images/last-minute-valentines-day-gift-ideas/hero.jpg",
+    bodyHtml: vdayLastMinuteArticle.body,
+  },
+  {
+    slug: "pink-valentines-day-decor-ideas",
+    title: "22 Pink Valentine's Day Decor Ideas for a Soft, Romantic Home",
+    category: "Holidays", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-two pink Valentine's Day decor ideas, from heart garlands and mantels to bedrooms, tablescapes, cocoa stations, porches and picnics, with the shades and pairings that keep pink elegant.",
+    alt: "Beige sofa with pink pillows and a throw under a wall garland of pink and red hearts with fairy lights", image: "/images/pink-valentines-day-decor-ideas/hero.jpg",
+    bodyHtml: vdayPinkDecorArticle.body,
+  },
+  {
+    slug: "pretty-valentines-day-gift-wrapping-ideas-with-twine-and-ribbon",
+    title: "11 Pretty Ways to Wrap a Valentine's Gift With Paper, Twine and Ribbon",
+    category: "Holidays", readingTime: "6 min read", date: "December 28, 2026",
+    excerpt: "Eleven Valentine's gift wrapping ideas with paper, twine and ribbon, from burgundy XOXO paper and kraft with dried flowers to burlap, lace, satin and hand-painted hearts.",
+    alt: "Burgundy gift box wrapped in XOXO paper with a satin ribbon bow and a heart-shaped tag", image: "/images/pretty-valentines-day-gift-wrapping-ideas-with-twine-and-ribbon/hero.jpg",
+    bodyHtml: vdayWrapTwineArticle.body,
+  },
+  {
+    slug: "romantic-bedroom-surprise-decor-ideas",
+    title: "20 Cute Bedroom Decor Ideas for a Romantic Valentine's Surprise",
+    category: "Bedroom", readingTime: "8 min read", date: "December 28, 2026",
+    excerpt: "Twenty cute bedroom decor ideas for a romantic Valentine's surprise, from petal hearts and balloon arches to champagne trays, canopies, photo hearts and breakfast in bed.",
+    alt: "White bed with a heart made of red rose petals, candles on the floor, and a glass of wine", image: "/images/romantic-bedroom-surprise-decor-ideas/hero.jpg",
+    bodyHtml: vdayRomanticBedroomArticle.body,
+  },
+  {
+    slug: "romantic-valentines-day-dinner-ideas",
+    title: "19 Romantic Valentine's Day Dinner Ideas to Cook at Home",
+    category: "Entertaining", readingTime: "8 min read", date: "December 28, 2026",
+    excerpt: "Nineteen romantic Valentine's Day dinner ideas to cook at home, from steak and chicken to salmon, shrimp and pasta dishes, with the cooking tips and timing for each.",
+    alt: "Plate with a seared steak medallion, asparagus, and roasted tomatoes on a candlelit table", image: "/images/romantic-valentines-day-dinner-ideas/hero.jpg",
+    bodyHtml: vdayDinnerArticle.body,
+  },
+  {
+    slug: "valentines-day-bedroom-decor-ideas-for-a-cozy-room",
+    title: "8 Cozy Valentine's Day Bedroom Decor Ideas for a Soft, Romantic Room",
+    category: "Bedroom", readingTime: "6 min read", date: "December 28, 2026",
+    excerpt: "Eight cozy Valentine's Day bedroom decor ideas, from heart balloons and floral arches to blush canopies, envelope garlands, hanging hearts and a bedroom tent date night.",
+    alt: "Bedroom with pink and red heart foil balloons floating overhead, pink gift boxes, and a round pink rug", image: "/images/valentines-day-bedroom-decor-ideas-for-a-cozy-room/hero.jpg",
+    bodyHtml: vdayCozyBedroomArticle.body,
+  },
+  {
+    slug: "valentines-day-breakfast-ideas",
+    title: "18 Valentine's Day Breakfast Ideas for a Sweet Start",
+    category: "Entertaining", readingTime: "8 min read", date: "December 28, 2026",
+    excerpt: "Eighteen Valentine's Day breakfast ideas, from pancakes, waffles, crepes and French toast to cinnamon rolls, muffins, bagels, egg bites, smoothie bowls and overnight oats.",
+    alt: "Tall stack of pancakes with strawberry syrup, whipped cream, and heart sprinkles on a white plate", image: "/images/valentines-day-breakfast-ideas/hero.jpg",
+    bodyHtml: vdayBreakfastArticle.body,
+  },
+  {
+    slug: "valentines-day-brunch-ideas",
+    title: "15 Valentine's Day Brunch Ideas to Make at Home",
+    category: "Entertaining", readingTime: "6 min read", date: "December 28, 2026",
+    excerpt: "Fifteen Valentine's Day brunch ideas to make at home, from heart pancakes and waffles to avocado toast, pastry trays, breakfast boards, mimosa tables and breakfast in bed.",
+    alt: "Plate of heart-shaped pancakes topped with strawberries, beside croissants, eggs, fruit, and juice", image: "/images/valentines-day-brunch-ideas/hero.jpg",
+    bodyHtml: vdayBrunchArticle.body,
+  },
+  {
+    slug: "valentines-day-candle-light-dinner-ideas",
+    title: "22 Candle Light Dinner Ideas for Valentine's Day at Home",
+    category: "Entertaining", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-two candle light dinner ideas for Valentine's Day at home, from fireplace tables and candelabras to balconies, patios, floor dinners, tents and a candlelit bath, with the setup rules for each.",
+    alt: "Candlelit dinner table with red and white flowers set before a fireplace and a string-lit mirror", image: "/images/valentines-day-candle-light-dinner-ideas/hero.jpg",
+    bodyHtml: vdayCandleDinnerArticle.body,
+  },
+  {
+    slug: "valentines-day-craft-ideas",
+    title: "24 Valentine's Day Craft Ideas You Can Make with Paper, Yarn and Jars",
+    category: "Holidays", readingTime: "10 min read", date: "December 28, 2026",
+    excerpt: "Twenty-four Valentine's Day craft ideas using paper, yarn and jars, from garlands, mobiles and wreaths to cards, scrapbooks, bookmarks, painted rocks, bracelets and magnets.",
+    alt: "Garland of red, pink, and gingham paper pennants with cut-out hearts hung across a white mantel", image: "/images/valentines-day-craft-ideas/hero.jpg",
+    bodyHtml: vdayCraftArticle.body,
+  },
+  {
+    slug: "valentines-day-dessert-box-ideas",
+    title: "22 Valentine's Day Dessert Box Ideas to Give or Share",
+    category: "Entertaining", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-two Valentine's Day dessert box ideas, from chocolate strawberries and truffles to cookies, brownies, cupcakes, cake bites, macarons, cinnamon rolls and fruit tarts, with the packing tips for each.",
+    alt: "Open pink gift box with chocolate-dipped strawberries and small truffles tied with a ribbon beside candles", image: "/images/valentines-day-dessert-box-ideas/hero.jpg",
+    bodyHtml: vdayDessertBoxArticle.body,
+  },
+  {
+    slug: "valentines-day-gift-bag-decor-ideas",
+    title: "11 Valentine's Day Gift Bag Ideas You Can Decorate at Home",
+    category: "Holidays", readingTime: "6 min read", date: "December 28, 2026",
+    excerpt: "Eleven Valentine's Day gift bag ideas, from paper heart garlands and doilies to yarn charms, velvet bows and chalkboard hearts, with the supplies and one tip for each.",
+    alt: "White paper bag decorated with a string of red and pink paper hearts on twine, with craft supplies beside it", image: "/images/valentines-day-gift-bag-decor-ideas/hero.jpg",
+    bodyHtml: vdayGiftBagArticle.body,
+  },
+  {
+    slug: "valentines-day-gift-wrapping-ideas",
+    title: "23 Valentine's Day Gift Wrapping Ideas That Look Pretty and Personal",
+    category: "Holidays", readingTime: "10 min read", date: "December 28, 2026",
+    excerpt: "Twenty-three Valentine's Day gift wrapping ideas, from printed pink papers and polka dots to kraft, newspaper, gingham, linen and white, with the ribbons, tags and details that make each look personal.",
+    alt: "Pile of gifts wrapped in red and white paper printed with lips and XO with red ribbon", image: "/images/valentines-day-gift-wrapping-ideas/hero.jpg",
+    bodyHtml: vdayGiftWrapArticle.body,
+  },
+  {
+    slug: "valentines-day-heart-shaped-dessert-ideas",
+    title: "16 Heart-Shaped Dessert Ideas for Valentine's Day",
+    category: "Entertaining", readingTime: "7 min read", date: "December 28, 2026",
+    excerpt: "Sixteen heart-shaped dessert ideas for Valentine's Day, from macarons, meringues and sandwich cookies to mousse cakes, hand pies, scones, cinnamon rolls, donuts and pavlovas.",
+    alt: "Plate of heart-shaped macarons in red and pink with gold leaf flecks", image: "/images/valentines-day-heart-shaped-dessert-ideas/hero.jpg",
+    bodyHtml: vdayHeartDessertArticle.body,
+  },
+  {
+    slug: "valentines-day-heart-shaped-food-ideas",
+    title: "29 Heart-Shaped Food Ideas for Valentine's Day, Sweet and Savory",
+    category: "Entertaining", readingTime: "12 min read", date: "December 28, 2026",
+    excerpt: "Twenty-nine heart-shaped food ideas for Valentine's Day, from pizzas, ravioli and sandwiches to waffles, pastries, cookies, brownies, donuts and mini cakes, sweet and savory.",
+    alt: "Plate of small heart-shaped pizzas topped with pepperoni, melted mozzarella, and basil", image: "/images/valentines-day-heart-shaped-food-ideas/hero.jpg",
+    bodyHtml: vdayHeartFoodArticle.body,
+  },
+  {
+    slug: "valentines-day-indoor-picnic-ideas",
+    title: "18 Indoor Picnic Ideas for Valentine's Day That Feel Special",
+    category: "Entertaining", readingTime: "8 min read", date: "December 28, 2026",
+    excerpt: "Eighteen indoor Valentine's Day picnic ideas, from blanket forts and fairy light rugs to grazing boards, fireside spreads, gingham sandwiches and heart cakes, with the setups that feel romantic.",
+    alt: "Blanket fort with string lights and cushions, a box of pizza, popcorn, two mugs of cocoa, and a gold crown", image: "/images/valentines-day-indoor-picnic-ideas/hero.jpg",
+    bodyHtml: vdayIndoorPicnicArticle.body,
+  },
+  {
+    slug: "valentines-day-surprise-decor-ideas",
+    title: "17 Valentine's Day Surprise Decor Ideas to Set Up Before They Get Home",
+    category: "Holidays", readingTime: "7 min read", date: "December 28, 2026",
+    excerpt: "Seventeen Valentine's Day surprise decor ideas to set up before they get home, from petal paths and candlelit stairs to balloon porches, dinner nooks, balconies and backyard lounges.",
+    alt: "White canopy bed hung with fairy lights, clear balloons floating near the ceiling, candles and rose petals on the floor", image: "/images/valentines-day-surprise-decor-ideas/hero.jpg",
+    bodyHtml: vdaySurpriseDecorArticle.body,
+  },
+  {
+    slug: "valentines-day-table-decoration-ideas",
+    title: "22 Valentine's Day Table Decoration Ideas for a Romantic Setup",
+    category: "Entertaining", readingTime: "9 min read", date: "December 28, 2026",
+    excerpt: "Twenty-two Valentine's Day table decoration ideas, from tall tapers and rose runners to heart plates, fondue tables, floor dinners and floating candles, with the styling rules that keep a table romantic.",
+    alt: "Long table with tall ivory taper candles, red and pink roses, and blush fabric running down the center", image: "/images/valentines-day-table-decoration-ideas/hero.jpg",
+    bodyHtml: vdayTableDecorArticle.body,
   },
 ];
 

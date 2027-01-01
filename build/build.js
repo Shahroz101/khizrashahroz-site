@@ -3757,6 +3757,8 @@ const longFormPosts = [
 ];
 
 const externalSlugs = new Set(externalPosts.map((p) => p.slug));
+const { applyExpansions } = require("./expansions.js");
+longFormPosts.forEach((p) => { if (p.bodyHtml) p.bodyHtml = applyExpansions(p.slug, p.bodyHtml); });
 const allPosts = normalizePosts(externalPosts.concat(longFormPosts));
 
 pages.build({ DIST, allPosts, externalSlugs });

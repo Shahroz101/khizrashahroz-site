@@ -1,17 +1,15 @@
 (function () {
   "use strict";
 
-  /* Sticky nav scroll state */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var setScrolled = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 24);
-    };
-    window.addEventListener("scroll", setScrolled, { passive: true });
-    requestAnimationFrame(setScrolled);
+  /* Back to top button */
+  var toTop = document.querySelector("[data-to-top]");
+  if (toTop) {
+    var setTop = function () { toTop.classList.toggle("is-on", window.scrollY > 900); };
+    window.addEventListener("scroll", setTop, { passive: true });
+    setTop();
   }
 
-  /* Mobile drawer */
+  /* Side menu */
   var hamburger = document.querySelector("[data-hamburger]");
   var drawer = document.querySelector("[data-drawer]");
   var drawerClose = document.querySelector("[data-drawer-close]");
@@ -64,6 +62,7 @@
     hamburger.addEventListener("click", function () {
       if (drawer.getAttribute("data-open") === "true") closeDrawer(); else openDrawer();
     });
+    drawer.addEventListener("click", function (e) { if (e.target === drawer) closeDrawer(); });
     if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
     drawer.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
   }
@@ -99,11 +98,46 @@
     links.forEach(function (a) { a.addEventListener("click", function () { if (!wide.matches) toc.open = false; }); });
   }
 
-  /* Room bar: bring the current room into view on narrow screens */
-  var activeChip = document.querySelector(".chip-bar a.is-active");
-  if (activeChip) {
-    var bar = activeChip.closest(".chip-bar");
-    bar.scrollLeft = activeChip.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - activeChip.offsetWidth) / 2;
+  /* Header menus */
+  var subs = Array.prototype.slice.call(document.querySelectorAll("[data-sub]"));
+  var closeSubs = function (except) {
+    subs.forEach(function (b) { if (b !== except) b.setAttribute("aria-expanded", "false"); });
+  };
+  subs.forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeSubs(b);
+      b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true");
+    });
+  });
+  if (subs.length) {
+    document.addEventListener("click", function () { closeSubs(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSubs(); });
+  }
+
+  /* Long lists: twelve at a time */
+  var list = document.querySelector("[data-more]");
+  if (list) {
+    var items = Array.prototype.slice.call(list.children);
+    var step = 12, shownCount = step;
+    var apply = function () { items.forEach(function (el, i) { el.hidden = i >= shownCount; }); };
+    apply();
+    list.classList.add("is-ready");
+    if (items.length > step) {
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "btn-primary rows-more";
+      more.textContent = "Show more ideas";
+      list.insertAdjacentElement("afterend", more);
+      more.addEventListener("click", function () {
+        var next = items[shownCount];
+        shownCount += step;
+        apply();
+        if (shownCount >= items.length) more.remove();
+        var link = next && next.querySelector("h3 a");
+        if (link) link.focus({ preventScroll: true });
+      });
+    }
   }
 
   /* Site search (client-side, against the build-time index) */
@@ -130,11 +164,13 @@
         '<img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></picture>';
     };
 
+    var clock = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="#fff" stroke-width="2.6"/></svg>';
     var card = function (p) {
-      return '<article class="compact-card">' +
-        '<a href="/' + p.s + '/" class="photo-link" tabindex="-1" aria-hidden="true"><div class="photo-slot photo-slot--img">' + picture(p.i, p.t) + '</div></a>' +
-        '<div><div class="post-meta-row"><a class="cat-link" href="/' + p.cs + '/">' + esc(p.c) + '</a><span class="divider" aria-hidden="true">·</span><span class="time">' + esc(p.r) + '</span></div>' +
-        '<h3><a href="/' + p.s + '/">' + esc(p.t) + '</a></h3><p class="excerpt">' + esc(p.e) + '</p></div></article>';
+      return '<article class="card">' +
+        '<a href="/' + p.s + '/" class="photo" tabindex="-1" aria-hidden="true">' + picture(p.i, p.t) + '</a>' +
+        '<p class="meta"><a class="pill" href="/' + p.cs + '/">' + esc(p.c) + '</a></p>' +
+        '<h3><a href="/' + p.s + '/">' + esc(p.t) + '</a></h3>' +
+        '<p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read">' + clock + esc(p.r.replace(/ min read/i, " Min Read")) + '</span></p></article>';
     };
 
     var tokenize = function (q) {

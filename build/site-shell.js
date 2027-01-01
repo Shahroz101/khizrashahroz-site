@@ -117,21 +117,9 @@ const CATEGORY_COVERS = {
   decorating: "summer-home-decor-refresh",
 };
 
-// Homepage paint chips: one real article per color.
-const PAINT_CHIPS = [
-  { slug: "white-farmhouse-decor-ideas", color: "#F3EFE6", name: "Farmhouse white", note: "Whole home" },
-  { slug: "neutral-bedroom-ideas", color: "#D8C7B0", name: "Quiet neutrals", note: "Bedroom" },
-  { slug: "pink-bedroom-ideas", color: "#E6A9AE", name: "Grown-up pink", note: "Bedroom" },
-  { slug: "gold-bathroom-decor-ideas", color: "#C99A3F", name: "Warm gold", note: "Bathroom" },
-  { slug: "sage-green-bedroom-ideas", color: "#A3B18F", name: "Sage green", note: "Bedroom" },
-  { slug: "green-living-room-ideas", color: "#476B50", name: "Deep green", note: "Living room" },
-  { slug: "blue-farmhouse-living-room-ideas", color: "#6E90B3", name: "Farmhouse blue", note: "Living room" },
-  { slug: "black-kitchen-interior-ideas", color: "#232427", name: "Kitchen black", note: "Kitchen" },
-];
-
 // Bump these when the stylesheet or script changes.
-const ASSETS = { css: "/css/styles.css?v=14", js: "/js/main.js?v=4" };
-const FONT_PRELOADS = ["youngserif-400", "figtree-variable"]
+const ASSETS = { css: "/css/styles.css?v=15", js: "/js/main.js?v=5" };
+const FONT_PRELOADS = ["redhatdisplay-variable"]
   .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${f}.woff2" crossorigin>`)
   .join("\n");
 
@@ -191,6 +179,10 @@ function pictureFromPath(imagePath, alt, { className = "", loading = "lazy", wid
 }
 
 const icons = {
+  clock: `<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>`,
+  send: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 1 1 10.2l8.6 3.6L23 1zM23 1 10.8 15l3.8 8L23 1z"/></svg>`,
+  caret: `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>`,
+  up: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>`,
   pinterest: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.6 3.5-5 0-2.2-1.6-3.8-4-3.8-2.7 0-4.4 2-4.4 4.2 0 .8.3 1.7.7 2.2.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-2.1-2.5-2.1-4 0-3.2 2.4-6.2 6.8-6.2 3.6 0 6.3 2.6 6.3 6 0 3.6-2.2 6.4-5.4 6.4-1.1 0-2.1-.6-2.4-1.3l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"></path></svg>`,
   search: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.2" y1="16.2" x2="21" y2="21"></line></svg>`,
   menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>`,
@@ -198,59 +190,78 @@ const icons = {
   mail: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>`,
 };
 
+const ROOMS = CATEGORIES.slice(0, 8);
+const TOPICS = CATEGORIES.slice(8).concat([{ name: "Color Ideas", slug: "color-ideas" }]);
+const asLinks = (list) => list.map((c) => ({ label: c.name, href: `/${c.slug}/` }));
+
 const PRIMARY_NAV = [
-  { label: "Living room", href: "/living-room/" },
-  { label: "Bedroom", href: "/bedroom/" },
-  { label: "Kitchen", href: "/kitchen/" },
-  { label: "Bathroom", href: "/bathroom/" },
-  { label: "All ideas", href: "/blog/" },
-  { label: "Start here", href: "/start-here/" },
+  { label: "Home", href: "/" },
+  { label: "Rooms", items: asLinks(ROOMS) },
+  { label: "Topics", items: asLinks(TOPICS) },
+  { label: "Seasonal", href: "/seasonal-holidays/" },
+  { label: "All Ideas", href: "/blog/" },
   { label: "About", href: "/about/" },
 ];
 
+// Newest posts shown in the footer; set once per build.
+let footerPosts = [];
+function setFooterPosts(posts) {
+  footerPosts = posts;
+}
+
 function navLinks(items, current) {
   return items
-    .map((i) => `<li><a href="${i.href}"${i.href === current ? ' class="is-active" aria-current="page"' : ""}>${i.label}</a></li>`)
+    .map((i) =>
+      i.items
+        ? `<li class="has-sub"><button type="button" aria-expanded="false" data-sub>${i.label} ${icons.caret}</button>
+        <ul class="sub">
+          ${navLinks(i.items, current)}
+        </ul></li>`
+        : `<li><a href="${i.href}"${i.href === current ? ' class="is-active" aria-current="page"' : ""}>${i.label}</a></li>`
+    )
     .join("\n      ");
 }
 
-const wordmark = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 30h42v28H11z" fill="#1C2B66"/><path d="M43 9h8v14h-8z" fill="#1C2B66"/><path d="M32 5 61 32H3z" fill="#D8402A"/><path class="win" d="M25 38h14v20H25z" fill="#FFD95A"/></svg><span>Khizra's Little Home</span>`;
+const wordmark = `Khizra's Little Home`;
 
 function pinterestLink(className, label = "Khizra's Little Home on Pinterest") {
   if (!SITE.pinterest) return "";
   return `<a href="${SITE.pinterest}" class="${className}" aria-label="${label}" rel="me noopener" target="_blank">${icons.pinterest}</a>`;
 }
 
+function followButton() {
+  if (!SITE.pinterest) return "";
+  return `<a href="${SITE.pinterest}" class="btn-primary" rel="me noopener" target="_blank" aria-label="Follow on Pinterest">Follow ${icons.send}</a>`;
+}
+
 function header(current) {
-  const rooms = CATEGORIES.slice(0, 8);
-  const topics = CATEGORIES.slice(8).concat([{ name: "Color Ideas", slug: "color-ideas" }]);
-  const drawerGroup = (title, items) => `<p class="mobile-drawer-group">${title}</p>
-    <ul class="mobile-drawer-links">
+  const drawerGroup = (title, items) => `<p class="drawer-group">${title}</p>
+    <ul class="drawer-links">
       ${navLinks(items, current)}
     </ul>`;
   return `<header class="site-header">
   <nav class="nav-row" aria-label="Primary">
+    <button type="button" class="hamburger" data-hamburger aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer"><span></span><span></span><span></span></button>
     <a href="/" class="wordmark">${wordmark}</a>
     <ul class="nav-links">
       ${navLinks(PRIMARY_NAV, current)}
     </ul>
     <div class="nav-actions">
       <a href="/search/" class="icon-btn" aria-label="Search the site">${icons.search}</a>
-      ${pinterestLink("icon-btn")}
-      <button type="button" class="icon-btn hamburger" data-hamburger aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">${icons.menu}</button>
+      ${followButton()}
     </div>
   </nav>
 </header>
 
-<div class="mobile-drawer" id="mobile-drawer" data-drawer data-open="false">
-  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
-    <div class="mobile-drawer-top">
+<div class="drawer" id="site-drawer" data-drawer data-open="false">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-top">
       <span class="wordmark">${wordmark}</span>
       <button type="button" class="icon-btn" data-drawer-close aria-label="Close menu">${icons.close}</button>
     </div>
-    <div class="mobile-drawer-body">
-      ${drawerGroup("Rooms", rooms.map((c) => ({ label: c.name, href: `/${c.slug}/` })))}
-      ${drawerGroup("Topics", topics.map((c) => ({ label: c.name, href: `/${c.slug}/` })))}
+    <div class="drawer-body">
+      ${drawerGroup("Rooms", asLinks(ROOMS))}
+      ${drawerGroup("Topics", asLinks(TOPICS))}
       ${drawerGroup("Site", [
         { label: "Home", href: "/" },
         { label: "All Ideas", href: "/blog/" },
@@ -260,72 +271,63 @@ function header(current) {
         { label: "Search", href: "/search/" },
       ])}
     </div>
-    <div class="mobile-drawer-social">
-      <a href="/search/" class="icon-btn" aria-label="Search the site">${icons.search}</a>
-      ${pinterestLink("icon-btn")}
-    </div>
+    <div class="drawer-foot">${followButton()}</div>
   </div>
 </div>`;
 }
 
 function footer() {
   const year = new Date().getFullYear();
-  const rooms = CATEGORIES.slice(0, 8);
-  const topics = CATEGORIES.slice(8).concat([{ name: "Color Ideas", slug: "color-ideas" }]);
-  const list = (items) => items.map((c) => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join("\n            ");
-  const follow = SITE.pinterest
-    ? `<div>
-          <p class="footer-col-head">Follow along</p>
-          <p class="footer-desc">Every article is pinned, so you can save ideas for later.</p>
-          <div class="footer-social">
-            ${pinterestLink("", "Pinterest")}
-          </div>
-        </div>`
-    : "";
+  const list = (items) => items.map((c) => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join("\n          ");
   return `<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="wrap-1240">
-      <p class="footer-statement">Make your home feel like <em>you.</em></p>
-      <p class="footer-support">Beautiful spaces, thoughtful decorating ideas, and a little inspiration for your next home project.</p>
-
-      <div class="footer-columns">
-        <nav aria-label="Rooms">
-          <p class="footer-col-head">Rooms</p>
-          <ul>
-            ${list(rooms)}
-          </ul>
-        </nav>
-        <nav aria-label="Topics">
-          <p class="footer-col-head">Topics</p>
-          <ul>
-            ${list(topics)}
-            <li><a href="/blog/">All ideas</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Site">
-          <p class="footer-col-head">Khizra's Little Home</p>
-          <ul>
-            <li><a href="/about/">About Khizra</a></li>
-            <li><a href="/start-here/">Start here</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/search/">Search</a></li>
-          </ul>
-        </nav>
-        ${follow}
-      </div>
-
-      <div class="footer-bottom">
-        <p>© ${year} Khizra's Little Home</p>
-        <div class="legal-links">
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/disclosure/">Disclosure</a>
-          <a href="/contact/">Contact</a>
-        </div>
-      </div>
+  <div class="footer-main">
+    <div>
+      <a href="/" class="wordmark">${wordmark}</a>
+      <p class="footer-desc">Beautiful spaces, thoughtful decorating ideas, and a little inspiration for your next home project. Every article is pinned, so you can save ideas for later.</p>
+      ${followButton()}
+    </div>
+    <nav aria-label="Rooms">
+      <p class="footer-head">Rooms</p>
+      <ul>
+          ${list(ROOMS)}
+      </ul>
+    </nav>
+    <nav aria-label="Topics">
+      <p class="footer-head">Topics</p>
+      <ul>
+          ${list(TOPICS)}
+          <li><a href="/start-here/">Start Here</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-head">New Ideas</p>
+      <ul class="mini-list">
+        ${footerPosts
+          .map((p) => `<li><a href="/${p.slug}/"><span class="mini-photo">${pictureFromPath(p.image, "")}</span><span>${p.date ? `<small>${shortDate(p.date)}</small>` : ""}${p.title}</span></a></li>`)
+          .join("\n        ")}
+      </ul>
     </div>
   </div>
-</footer>`;
+  <div class="footer-bar">
+    <div>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/disclosure/">Disclosure</a></li>
+      </ul>
+      <p>© ${year} Khizra's Little Home. All rights reserved.</p>
+      ${pinterestLink("icon-btn", "Pinterest")}
+    </div>
+  </div>
+</footer>
+<a href="#top" class="to-top" data-to-top aria-label="Back to top">${icons.up}</a>`;
+}
+
+// "September 27, 2026" -> "Sep 27, 2026"
+function shortDate(d) {
+  return d.replace(/^([A-Z][a-z]{2})[a-z]*/, "$1");
 }
 
 function analyticsTag() {
@@ -355,14 +357,14 @@ function page({ title, description, canonical, current = "", body, image = SITE.
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png?v=4">
 ${FONT_PRELOADS}
 <link rel="stylesheet" href="${ASSETS.css}">
 <script defer src="${ASSETS.js}"></script>
 ${analyticsTag()}${ld}${extraHead}</head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 ${header(current)}
 <main id="main">
@@ -380,7 +382,6 @@ module.exports = {
   COLOR_IDEAS_SLUGS,
   EDITOR_PICKS,
   CATEGORY_COVERS,
-  PAINT_CHIPS,
   ASSETS,
   FONT_PRELOADS,
   icons,
@@ -391,6 +392,8 @@ module.exports = {
   bgImageSet,
   pictureFromPath,
   pinterestLink,
+  shortDate,
+  setFooterPosts,
   header,
   footer,
   page,

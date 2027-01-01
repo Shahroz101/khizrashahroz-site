@@ -340,10 +340,7 @@ const { normalizePosts } = require("./site-shell.js");
 const pages = require("./site-pages.js");
 
 /* ---------------- Post data ---------------- */
-// These 3 posts already exist as full articles on the live server (created
-// outside this local build). Their post pages are NOT regenerated here —
-// only their metadata is used to list them on the blog index. Do not add
-// these slugs to a write*Post() call, or their live pages get clobbered.
+// The text of these 3 posts lives in build/external/<slug>.html.
 const externalPosts = [
   {
     slug: "cozy-bedroom-ideas",
@@ -3758,7 +3755,8 @@ const longFormPosts = [
 
 const externalSlugs = new Set(externalPosts.map((p) => p.slug));
 const { applyExpansions } = require("./expansions.js");
-longFormPosts.forEach((p) => { if (p.bodyHtml) p.bodyHtml = applyExpansions(p.slug, p.bodyHtml); });
+const { applyRewrites } = require("./rewrites.js");
+longFormPosts.forEach((p) => { if (p.bodyHtml) p.bodyHtml = applyExpansions(p.slug, applyRewrites(p.slug, p.bodyHtml)); });
 const allPosts = normalizePosts(externalPosts.concat(longFormPosts));
 
 pages.build({ DIST, allPosts, externalSlugs });

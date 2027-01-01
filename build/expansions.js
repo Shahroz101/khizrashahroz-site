@@ -4,11 +4,13 @@
 const fs = require("fs");
 const path = require("path");
 const DIR = path.join(__dirname, "expansions");
+const { rewrittenKeys } = require("./rewrites.js");
 
 function applyExpansions(slug, html) {
   const file = path.join(DIR, slug + ".json");
   if (!fs.existsSync(file)) return html;
   const map = JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const k of rewrittenKeys(slug)) delete map[k];
   const parts = html.split(/(?=<h2[^>]*>)/);
   const out = parts.map((part) => {
     const m = part.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/);

@@ -15,45 +15,61 @@
 <meta property="og:url" content="https://khizraslittlehome.com/start-here/">
 <meta property="og:image" content="https://khizraslittlehome.com/images/hero/hero-living-room.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png?v=3">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/youngserif-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/figtree-variable.woff2" crossorigin>
-<link rel="stylesheet" href="/css/styles.css?v=14">
-<script defer src="/js/main.js?v=4"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png?v=4">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/redhatdisplay-variable.woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css?v=15">
+<script defer src="/js/main.js?v=5"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav-row" aria-label="Primary">
-    <a href="/" class="wordmark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 30h42v28H11z" fill="#1C2B66"/><path d="M43 9h8v14h-8z" fill="#1C2B66"/><path d="M32 5 61 32H3z" fill="#D8402A"/><path class="win" d="M25 38h14v20H25z" fill="#FFD95A"/></svg><span>Khizra's Little Home</span></a>
+    <button type="button" class="hamburger" data-hamburger aria-label="Open menu" aria-expanded="false" aria-controls="site-drawer"><span></span><span></span><span></span></button>
+    <a href="/" class="wordmark">Khizra's Little Home</a>
     <ul class="nav-links">
-      <li><a href="/living-room/">Living room</a></li>
+      <li><a href="/">Home</a></li>
+      <li class="has-sub"><button type="button" aria-expanded="false" data-sub>Rooms <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+        <ul class="sub">
+          <li><a href="/living-room/">Living Room</a></li>
       <li><a href="/bedroom/">Bedroom</a></li>
       <li><a href="/kitchen/">Kitchen</a></li>
       <li><a href="/bathroom/">Bathroom</a></li>
-      <li><a href="/blog/">All ideas</a></li>
-      <li><a href="/start-here/" class="is-active" aria-current="page">Start here</a></li>
+      <li><a href="/dining-room/">Dining Room</a></li>
+      <li><a href="/entryway/">Entryway</a></li>
+      <li><a href="/home-office/">Home Office</a></li>
+      <li><a href="/kids-dorm-rooms/">Kids & Dorm Rooms</a></li>
+        </ul></li>
+      <li class="has-sub"><button type="button" aria-expanded="false" data-sub>Topics <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+        <ul class="sub">
+          <li><a href="/outdoor-garden/">Outdoor & Garden</a></li>
+      <li><a href="/wall-decor/">Wall Decor</a></li>
+      <li><a href="/seasonal-holidays/">Seasonal & Holidays</a></li>
+      <li><a href="/entertaining/">Entertaining</a></li>
+      <li><a href="/decorating/">Decorating</a></li>
+      <li><a href="/color-ideas/">Color Ideas</a></li>
+        </ul></li>
+      <li><a href="/seasonal-holidays/">Seasonal</a></li>
+      <li><a href="/blog/">All Ideas</a></li>
       <li><a href="/about/">About</a></li>
     </ul>
     <div class="nav-actions">
       <a href="/search/" class="icon-btn" aria-label="Search the site"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.2" y1="16.2" x2="21" y2="21"></line></svg></a>
-      <a href="https://www.pinterest.com/KhizraShahroz/" class="icon-btn" aria-label="Khizra's Little Home on Pinterest" rel="me noopener" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.6 3.5-5 0-2.2-1.6-3.8-4-3.8-2.7 0-4.4 2-4.4 4.2 0 .8.3 1.7.7 2.2.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-2.1-2.5-2.1-4 0-3.2 2.4-6.2 6.8-6.2 3.6 0 6.3 2.6 6.3 6 0 3.6-2.2 6.4-5.4 6.4-1.1 0-2.1-.6-2.4-1.3l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"></path></svg></a>
-      <button type="button" class="icon-btn hamburger" data-hamburger aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+      <a href="https://www.pinterest.com/KhizraShahroz/" class="btn-primary" rel="me noopener" target="_blank" aria-label="Follow on Pinterest">Follow <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 1 1 10.2l8.6 3.6L23 1zM23 1 10.8 15l3.8 8L23 1z"/></svg></a>
     </div>
   </nav>
 </header>
 
-<div class="mobile-drawer" id="mobile-drawer" data-drawer data-open="false">
-  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
-    <div class="mobile-drawer-top">
-      <span class="wordmark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 30h42v28H11z" fill="#1C2B66"/><path d="M43 9h8v14h-8z" fill="#1C2B66"/><path d="M32 5 61 32H3z" fill="#D8402A"/><path class="win" d="M25 38h14v20H25z" fill="#FFD95A"/></svg><span>Khizra's Little Home</span></span>
+<div class="drawer" id="site-drawer" data-drawer data-open="false">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="drawer-top">
+      <span class="wordmark">Khizra's Little Home</span>
       <button type="button" class="icon-btn" data-drawer-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg></button>
     </div>
-    <div class="mobile-drawer-body">
-      <p class="mobile-drawer-group">Rooms</p>
-    <ul class="mobile-drawer-links">
+    <div class="drawer-body">
+      <p class="drawer-group">Rooms</p>
+    <ul class="drawer-links">
       <li><a href="/living-room/">Living Room</a></li>
       <li><a href="/bedroom/">Bedroom</a></li>
       <li><a href="/kitchen/">Kitchen</a></li>
@@ -63,8 +79,8 @@
       <li><a href="/home-office/">Home Office</a></li>
       <li><a href="/kids-dorm-rooms/">Kids & Dorm Rooms</a></li>
     </ul>
-      <p class="mobile-drawer-group">Topics</p>
-    <ul class="mobile-drawer-links">
+      <p class="drawer-group">Topics</p>
+    <ul class="drawer-links">
       <li><a href="/outdoor-garden/">Outdoor & Garden</a></li>
       <li><a href="/wall-decor/">Wall Decor</a></li>
       <li><a href="/seasonal-holidays/">Seasonal & Holidays</a></li>
@@ -72,8 +88,8 @@
       <li><a href="/decorating/">Decorating</a></li>
       <li><a href="/color-ideas/">Color Ideas</a></li>
     </ul>
-      <p class="mobile-drawer-group">Site</p>
-    <ul class="mobile-drawer-links">
+      <p class="drawer-group">Site</p>
+    <ul class="drawer-links">
       <li><a href="/">Home</a></li>
       <li><a href="/blog/">All Ideas</a></li>
       <li><a href="/start-here/" class="is-active" aria-current="page">Start Here</a></li>
@@ -82,185 +98,153 @@
       <li><a href="/search/">Search</a></li>
     </ul>
     </div>
-    <div class="mobile-drawer-social">
-      <a href="/search/" class="icon-btn" aria-label="Search the site"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.2" y1="16.2" x2="21" y2="21"></line></svg></a>
-      <a href="https://www.pinterest.com/KhizraShahroz/" class="icon-btn" aria-label="Khizra's Little Home on Pinterest" rel="me noopener" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.6 3.5-5 0-2.2-1.6-3.8-4-3.8-2.7 0-4.4 2-4.4 4.2 0 .8.3 1.7.7 2.2.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-2.1-2.5-2.1-4 0-3.2 2.4-6.2 6.8-6.2 3.6 0 6.3 2.6 6.3 6 0 3.6-2.2 6.4-5.4 6.4-1.1 0-2.1-.6-2.4-1.3l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"></path></svg></a>
-    </div>
+    <div class="drawer-foot"><a href="https://www.pinterest.com/KhizraShahroz/" class="btn-primary" rel="me noopener" target="_blank" aria-label="Follow on Pinterest">Follow <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 1 1 10.2l8.6 3.6L23 1zM23 1 10.8 15l3.8 8L23 1z"/></svg></a></div>
   </div>
 </div>
 <main id="main">
 
 <section class="page-hero">
-  <div class="wrap-1240">
-    
+  <div class="wrap">
     <h1>Start here.</h1>
     <p class="lede">A short path through the site if you've just arrived: pick your room, read a handful of guides, and leave with one thing to actually do this weekend.</p>
     
   </div>
 </section>
-<section class="section rooms">
-  <div class="wrap-1360">
+<section class="section">
+  <div class="wrap">
     <div class="section-head">
-      <div>
-        <p class="eyebrow">First</p>
-        <h2>Pick the room you're thinking about</h2>
-        <p class="subhead">Each room has its own collection of guides, newest first.</p>
-      </div>
+      <h2>Pick the room you're thinking about</h2><p>Each room has its own collection of guides, newest first.</p>
     </div>
-    <div class="gables gables--all">
-      <a href="/living-room/" class="gable"><span class="frame"><picture>
+    <div class="tiles">
+      <a href="/living-room/" class="tile"><picture>
       <source srcset="/images/coastal-living-room-ideas/hero.avif" type="image/avif">
       <source srcset="/images/coastal-living-room-ideas/hero.webp" type="image/webp">
       <img src="/images/coastal-living-room-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Living Room</strong><small>33 ideas</small></a>
-      <a href="/bedroom/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Living Room</strong>33 ideas</span></a>
+      <a href="/bedroom/" class="tile"><picture>
       <source srcset="/images/bedroom-self-expression-ideas/hero.avif" type="image/avif">
       <source srcset="/images/bedroom-self-expression-ideas/hero.webp" type="image/webp">
       <img src="/images/bedroom-self-expression-ideas/hero.png" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Bedroom</strong><small>33 ideas</small></a>
-      <a href="/kitchen/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Bedroom</strong>33 ideas</span></a>
+      <a href="/kitchen/" class="tile"><picture>
       <source srcset="/images/farmhouse-kitchen-ideas/hero.avif" type="image/avif">
       <source srcset="/images/farmhouse-kitchen-ideas/hero.webp" type="image/webp">
       <img src="/images/farmhouse-kitchen-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Kitchen</strong><small>29 ideas</small></a>
-      <a href="/bathroom/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Kitchen</strong>29 ideas</span></a>
+      <a href="/bathroom/" class="tile"><picture>
       <source srcset="/images/bathroom-paint-colors-fresh-look/hero.avif" type="image/avif">
       <source srcset="/images/bathroom-paint-colors-fresh-look/hero.webp" type="image/webp">
       <img src="/images/bathroom-paint-colors-fresh-look/hero.png" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Bathroom</strong><small>38 ideas</small></a>
-      <a href="/dining-room/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Bathroom</strong>38 ideas</span></a>
+      <a href="/dining-room/" class="tile"><picture>
       <source srcset="/images/breakfast-nook-ideas/hero.avif" type="image/avif">
       <source srcset="/images/breakfast-nook-ideas/hero.webp" type="image/webp">
       <img src="/images/breakfast-nook-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Dining Room</strong><small>7 ideas</small></a>
-      <a href="/entryway/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Dining Room</strong>7 ideas</span></a>
+      <a href="/entryway/" class="tile"><picture>
       <source srcset="/images/diy-mudroom-ideas/hero.avif" type="image/avif">
       <source srcset="/images/diy-mudroom-ideas/hero.webp" type="image/webp">
       <img src="/images/diy-mudroom-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Entryway</strong><small>11 ideas</small></a>
-      <a href="/home-office/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Entryway</strong>11 ideas</span></a>
+      <a href="/home-office/" class="tile"><picture>
       <source srcset="/images/home-office-color-guide/hero.avif" type="image/avif">
       <source srcset="/images/home-office-color-guide/hero.webp" type="image/webp">
       <img src="/images/home-office-color-guide/hero.png" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Home Office</strong><small>11 ideas</small></a>
-      <a href="/kids-dorm-rooms/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Home Office</strong>11 ideas</span></a>
+      <a href="/kids-dorm-rooms/" class="tile"><picture>
       <source srcset="/images/kids-room-design-ideas/hero.avif" type="image/avif">
       <source srcset="/images/kids-room-design-ideas/hero.webp" type="image/webp">
       <img src="/images/kids-room-design-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Kids & Dorm Rooms</strong><small>10 ideas</small></a>
-      <a href="/outdoor-garden/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Kids & Dorm Rooms</strong>10 ideas</span></a>
+      <a href="/outdoor-garden/" class="tile"><picture>
       <source srcset="/images/front-yard-landscaping-design/hero.avif" type="image/avif">
       <source srcset="/images/front-yard-landscaping-design/hero.webp" type="image/webp">
       <img src="/images/front-yard-landscaping-design/hero.png" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Outdoor & Garden</strong><small>26 ideas</small></a>
-      <a href="/wall-decor/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Outdoor & Garden</strong>26 ideas</span></a>
+      <a href="/wall-decor/" class="tile"><picture>
       <source srcset="/images/gallery-wall-execution-guide/hero.avif" type="image/avif">
       <source srcset="/images/gallery-wall-execution-guide/hero.webp" type="image/webp">
       <img src="/images/gallery-wall-execution-guide/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Wall Decor</strong><small>9 ideas</small></a>
-      <a href="/seasonal-holidays/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Wall Decor</strong>9 ideas</span></a>
+      <a href="/seasonal-holidays/" class="tile"><picture>
       <source srcset="/images/fall-wreath-style-guide/hero.avif" type="image/avif">
       <source srcset="/images/fall-wreath-style-guide/hero.webp" type="image/webp">
       <img src="/images/fall-wreath-style-guide/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Seasonal & Holidays</strong><small>42 ideas</small></a>
-      <a href="/entertaining/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Seasonal & Holidays</strong>42 ideas</span></a>
+      <a href="/entertaining/" class="tile"><picture>
       <source srcset="/images/party-table-setup-ideas/hero.avif" type="image/avif">
       <source srcset="/images/party-table-setup-ideas/hero.webp" type="image/webp">
       <img src="/images/party-table-setup-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Entertaining</strong><small>40 ideas</small></a>
-      <a href="/decorating/" class="gable"><span class="frame"><picture>
+    </picture><span><strong>Entertaining</strong>40 ideas</span></a>
+      <a href="/decorating/" class="tile"><picture>
       <source srcset="/images/summer-home-decor-refresh/hero.avif" type="image/avif">
       <source srcset="/images/summer-home-decor-refresh/hero.webp" type="image/webp">
       <img src="/images/summer-home-decor-refresh/hero.jpg" alt="" loading="lazy" decoding="async">
-    </picture></span><strong>Decorating</strong><small>43 ideas</small></a>
+    </picture><span><strong>Decorating</strong>43 ideas</span></a>
     </div>
   </div>
 </section>
-<section class="section latest">
-  <div class="wrap-1360">
+<section class="section">
+  <div class="wrap">
     <div class="section-head">
-      <div>
-        <p class="eyebrow">Then</p>
-        <h2>Read these five first</h2>
-        <p class="subhead">They cover the thinking — color, proportion, restraint — that the rest of the site builds on.</p>
-      </div>
+      <h2>Read these five first</h2><p>They cover the thinking — color, proportion, restraint — that the rest of the site builds on.</p>
     </div>
-    <div class="blog-grid blog-grid--five">
-      <article class="compact-card">
-        <a href="/cozy-bedroom-ideas/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img"><picture>
+    <div class="blog-grid">
+      <article class="card">
+        <a href="/cozy-bedroom-ideas/" class="photo" tabindex="-1" aria-hidden="true"><picture>
       <source srcset="/images/cozy-bedroom/upholstered-headboard.avif" type="image/avif">
       <source srcset="/images/cozy-bedroom/upholstered-headboard.webp" type="image/webp">
       <img src="/images/cozy-bedroom/upholstered-headboard.jpg" alt="18 Cozy Bedroom Ideas That Make You Want to Stay in Bed All Day" loading="lazy" decoding="async">
-    </picture></div>
-        </a>
-        <div>
-          <div class="post-meta-row"><a class="cat-link" href="/bedroom/">Bedroom</a><span class="divider" aria-hidden="true">·</span><span class="time">10 min read</span></div>
-          <h3><a href="/cozy-bedroom-ideas/">18 Cozy Bedroom Ideas That Make You Want to Stay in Bed All Day</a></h3>
-          <p class="excerpt">Some bedrooms look pretty. Others make you want to cancel every plan you have and stay under the covers until further notice — here's how to build that atmosphere.</p>
-        </div>
+    </picture></a>
+        <p class="meta"><a class="pill" href="/bedroom/">Bedroom</a></p>
+        <h3><a href="/cozy-bedroom-ideas/">18 Cozy Bedroom Ideas That Make You Want to Stay in Bed All Day</a></h3>
+        <p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>10 Min Read</span></p>
       </article>
-      <article class="compact-card">
-        <a href="/expensive-living-room-decor-ideas/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img"><picture>
+      <article class="card">
+        <a href="/expensive-living-room-decor-ideas/" class="photo" tabindex="-1" aria-hidden="true"><picture>
       <source srcset="/images/living-room/stock-elegant-room.avif" type="image/avif">
       <source srcset="/images/living-room/stock-elegant-room.webp" type="image/webp">
       <img src="/images/living-room/stock-elegant-room.jpg" alt="Living room styled with layered lighting, a large area rug and natural textures" loading="lazy" decoding="async">
-    </picture></div>
-        </a>
-        <div>
-          <div class="post-meta-row"><a class="cat-link" href="/living-room/">Living Room</a><span class="divider" aria-hidden="true">·</span><span class="time">12 min read</span></div>
-          <h3><a href="/expensive-living-room-decor-ideas/">17 Living Room Decor Ideas That Make Your Space Feel Instantly More Expensive</a></h3>
-          <p class="excerpt">You don't need a designer budget — the right proportions, lighting, textures, and a little restraint can make an ordinary living room feel completely polished.</p>
-        </div>
+    </picture></a>
+        <p class="meta"><a class="pill" href="/living-room/">Living Room</a><span class="date">Jul 19, 2026</span></p>
+        <h3><a href="/expensive-living-room-decor-ideas/">17 Living Room Decor Ideas That Make Your Space Feel Instantly More Expensive</a></h3>
+        <p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>12 Min Read</span></p>
       </article>
-      <article class="compact-card">
-        <a href="/small-bathroom-ideas/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img"><picture>
+      <article class="card">
+        <a href="/small-bathroom-ideas/" class="photo" tabindex="-1" aria-hidden="true"><picture>
       <source srcset="/images/small-bathroom/floating-fluted-vanity.avif" type="image/avif">
       <source srcset="/images/small-bathroom/floating-fluted-vanity.webp" type="image/webp">
       <img src="/images/small-bathroom/floating-fluted-vanity.jpg" alt="15 Small Bathroom Ideas That Make the Space Feel Bigger" loading="lazy" decoding="async">
-    </picture></div>
-        </a>
-        <div>
-          <div class="post-meta-row"><a class="cat-link" href="/bathroom/">Bathroom</a><span class="divider" aria-hidden="true">·</span><span class="time">11 min read</span></div>
-          <h3><a href="/small-bathroom-ideas/">15 Small Bathroom Ideas That Make the Space Feel Bigger</a></h3>
-          <p class="excerpt">A tiny bathroom can feel surprisingly spacious once you stop trying to squeeze more things into it and start thinking about light, sightlines, storage, and visual clutter instead.</p>
-        </div>
+    </picture></a>
+        <p class="meta"><a class="pill" href="/bathroom/">Bathroom</a></p>
+        <h3><a href="/small-bathroom-ideas/">15 Small Bathroom Ideas That Make the Space Feel Bigger</a></h3>
+        <p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>11 Min Read</span></p>
       </article>
-      <article class="compact-card">
-        <a href="/kitchen-counter-decor/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img"><picture>
+      <article class="card">
+        <a href="/kitchen-counter-decor/" class="photo" tabindex="-1" aria-hidden="true"><picture>
       <source srcset="/images/kitchen-counter/coffee-station-marble-tray.avif" type="image/avif">
       <source srcset="/images/kitchen-counter/coffee-station-marble-tray.webp" type="image/webp">
       <img src="/images/kitchen-counter/coffee-station-marble-tray.jpg" alt="18 Kitchen Counter Decor Ideas That Look Stylish and Practical" loading="lazy" decoding="async">
-    </picture></div>
-        </a>
-        <div>
-          <div class="post-meta-row"><a class="cat-link" href="/kitchen/">Kitchen</a><span class="divider" aria-hidden="true">·</span><span class="time">11 min read</span></div>
-          <h3><a href="/kitchen-counter-decor/">18 Kitchen Counter Decor Ideas That Look Stylish and Practical</a></h3>
-          <p class="excerpt">A kitchen can have beautiful cabinets, gorgeous lighting, and the perfect backsplash, yet somehow the counter still looks like it lost a fight with a grocery bag — here's how to fix that.</p>
-        </div>
+    </picture></a>
+        <p class="meta"><a class="pill" href="/kitchen/">Kitchen</a></p>
+        <h3><a href="/kitchen-counter-decor/">18 Kitchen Counter Decor Ideas That Look Stylish and Practical</a></h3>
+        <p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>11 Min Read</span></p>
       </article>
-      <article class="compact-card">
-        <a href="/living-room-color-ideas/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img"><picture>
+      <article class="card">
+        <a href="/living-room-color-ideas/" class="photo" tabindex="-1" aria-hidden="true"><picture>
       <source srcset="/images/living-room-colors/hero.avif" type="image/avif">
       <source srcset="/images/living-room-colors/hero.webp" type="image/webp">
       <img src="/images/living-room-colors/hero.jpg" alt="Warm neutral living room with a sage sofa, round wood coffee table and natural light" loading="lazy" decoding="async">
-    </picture></div>
-        </a>
-        <div>
-          <div class="post-meta-row"><a class="cat-link" href="/decorating/">Decorating</a><span class="divider" aria-hidden="true">·</span><span class="time">11 min read</span></div>
-          <h3><a href="/living-room-color-ideas/">15 Living Room Color Ideas That Create a Calm and Sophisticated Space</a></h3>
-          <p class="excerpt">Warm whites, greige, sage, dusty blue and more — 15 living room paint colors, plus how to combine, light and layer them so the room feels calm and pulled-together.</p>
-        </div>
+    </picture></a>
+        <p class="meta"><a class="pill" href="/decorating/">Decorating</a><span class="date">Jul 20, 2026</span></p>
+        <h3><a href="/living-room-color-ideas/">15 Living Room Color Ideas That Create a Calm and Sophisticated Space</a></h3>
+        <p class="byline"><span>By <a href="/about/">Khizra</a></span><span class="read"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 5v7.4h5.4" fill="none" stroke="var(--clock-hand, #fff)" stroke-width="2.6"/></svg>11 Min Read</span></p>
       </article>
     </div>
   </div>
 </section>
 <section class="section prose">
-  <div class="wrap-1240">
+  <div class="wrap narrow">
     <h2>After that, do one thing</h2>
     <p>Don't try to redo a whole room from one article. Pick a single idea — a new lamp, a rearranged shelf, a different paint color — and finish that. Small, finished changes add up faster than big, half-started ones.</p>
     <h2>Looking for something specific?</h2>
@@ -269,66 +253,72 @@
 </section>
 </main>
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="wrap-1240">
-      <p class="footer-statement">Make your home feel like <em>you.</em></p>
-      <p class="footer-support">Beautiful spaces, thoughtful decorating ideas, and a little inspiration for your next home project.</p>
-
-      <div class="footer-columns">
-        <nav aria-label="Rooms">
-          <p class="footer-col-head">Rooms</p>
-          <ul>
-            <li><a href="/living-room/">Living Room</a></li>
-            <li><a href="/bedroom/">Bedroom</a></li>
-            <li><a href="/kitchen/">Kitchen</a></li>
-            <li><a href="/bathroom/">Bathroom</a></li>
-            <li><a href="/dining-room/">Dining Room</a></li>
-            <li><a href="/entryway/">Entryway</a></li>
-            <li><a href="/home-office/">Home Office</a></li>
-            <li><a href="/kids-dorm-rooms/">Kids & Dorm Rooms</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Topics">
-          <p class="footer-col-head">Topics</p>
-          <ul>
-            <li><a href="/outdoor-garden/">Outdoor & Garden</a></li>
-            <li><a href="/wall-decor/">Wall Decor</a></li>
-            <li><a href="/seasonal-holidays/">Seasonal & Holidays</a></li>
-            <li><a href="/entertaining/">Entertaining</a></li>
-            <li><a href="/decorating/">Decorating</a></li>
-            <li><a href="/color-ideas/">Color Ideas</a></li>
-            <li><a href="/blog/">All ideas</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Site">
-          <p class="footer-col-head">Khizra's Little Home</p>
-          <ul>
-            <li><a href="/about/">About Khizra</a></li>
-            <li><a href="/start-here/">Start here</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/search/">Search</a></li>
-          </ul>
-        </nav>
-        <div>
-          <p class="footer-col-head">Follow along</p>
-          <p class="footer-desc">Every article is pinned, so you can save ideas for later.</p>
-          <div class="footer-social">
-            <a href="https://www.pinterest.com/KhizraShahroz/" class="" aria-label="Pinterest" rel="me noopener" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.6 3.5-5 0-2.2-1.6-3.8-4-3.8-2.7 0-4.4 2-4.4 4.2 0 .8.3 1.7.7 2.2.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-2.1-2.5-2.1-4 0-3.2 2.4-6.2 6.8-6.2 3.6 0 6.3 2.6 6.3 6 0 3.6-2.2 6.4-5.4 6.4-1.1 0-2.1-.6-2.4-1.3l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"></path></svg></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2027 Khizra's Little Home</p>
-        <div class="legal-links">
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/disclosure/">Disclosure</a>
-          <a href="/contact/">Contact</a>
-        </div>
-      </div>
+  <div class="footer-main">
+    <div>
+      <a href="/" class="wordmark">Khizra's Little Home</a>
+      <p class="footer-desc">Beautiful spaces, thoughtful decorating ideas, and a little inspiration for your next home project. Every article is pinned, so you can save ideas for later.</p>
+      <a href="https://www.pinterest.com/KhizraShahroz/" class="btn-primary" rel="me noopener" target="_blank" aria-label="Follow on Pinterest">Follow <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 1 1 10.2l8.6 3.6L23 1zM23 1 10.8 15l3.8 8L23 1z"/></svg></a>
+    </div>
+    <nav aria-label="Rooms">
+      <p class="footer-head">Rooms</p>
+      <ul>
+          <li><a href="/living-room/">Living Room</a></li>
+          <li><a href="/bedroom/">Bedroom</a></li>
+          <li><a href="/kitchen/">Kitchen</a></li>
+          <li><a href="/bathroom/">Bathroom</a></li>
+          <li><a href="/dining-room/">Dining Room</a></li>
+          <li><a href="/entryway/">Entryway</a></li>
+          <li><a href="/home-office/">Home Office</a></li>
+          <li><a href="/kids-dorm-rooms/">Kids & Dorm Rooms</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Topics">
+      <p class="footer-head">Topics</p>
+      <ul>
+          <li><a href="/outdoor-garden/">Outdoor & Garden</a></li>
+          <li><a href="/wall-decor/">Wall Decor</a></li>
+          <li><a href="/seasonal-holidays/">Seasonal & Holidays</a></li>
+          <li><a href="/entertaining/">Entertaining</a></li>
+          <li><a href="/decorating/">Decorating</a></li>
+          <li><a href="/color-ideas/">Color Ideas</a></li>
+          <li><a href="/start-here/">Start Here</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-head">New Ideas</p>
+      <ul class="mini-list">
+        <li><a href="/under-bed-storage-ideas/"><span class="mini-photo"><picture>
+      <source srcset="/images/under-bed-storage-ideas/hero.avif" type="image/avif">
+      <source srcset="/images/under-bed-storage-ideas/hero.webp" type="image/webp">
+      <img src="/images/under-bed-storage-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
+    </picture></span><span><small>Jan 1, 2027</small>22 Under Bed Storage Ideas That Hide Clutter and Keep the Room Calm</span></a></li>
+        <li><a href="/small-japandi-living-room-ideas-2027/"><span class="mini-photo"><picture>
+      <source srcset="/images/small-japandi-living-room-ideas-2027/hero.avif" type="image/avif">
+      <source srcset="/images/small-japandi-living-room-ideas-2027/hero.webp" type="image/webp">
+      <img src="/images/small-japandi-living-room-ideas-2027/hero.jpg" alt="" loading="lazy" decoding="async">
+    </picture></span><span><small>Jan 1, 2027</small>20 Small Japandi Living Room Ideas for 2027 That Feel Open and Warm</span></a></li>
+        <li><a href="/picture-ledge-decorating-ideas/"><span class="mini-photo"><picture>
+      <source srcset="/images/picture-ledge-decorating-ideas/hero.avif" type="image/avif">
+      <source srcset="/images/picture-ledge-decorating-ideas/hero.webp" type="image/webp">
+      <img src="/images/picture-ledge-decorating-ideas/hero.jpg" alt="" loading="lazy" decoding="async">
+    </picture></span><span><small>Jan 1, 2027</small>26 Picture Ledge Decorating Ideas That Make a Gallery Wall Easy to Change</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/disclosure/">Disclosure</a></li>
+      </ul>
+      <p>© 2027 Khizra's Little Home. All rights reserved.</p>
+      <a href="https://www.pinterest.com/KhizraShahroz/" class="icon-btn" aria-label="Pinterest" rel="me noopener" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.6 3.5-5 0-2.2-1.6-3.8-4-3.8-2.7 0-4.4 2-4.4 4.2 0 .8.3 1.7.7 2.2.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-2.1-2.5-2.1-4 0-3.2 2.4-6.2 6.8-6.2 3.6 0 6.3 2.6 6.3 6 0 3.6-2.2 6.4-5.4 6.4-1.1 0-2.1-.6-2.4-1.3l-.7 2.5c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"></path></svg></a>
     </div>
   </div>
 </footer>
+<a href="#top" class="to-top" data-to-top aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></a>
 </body>
 </html>

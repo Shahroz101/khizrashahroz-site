@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /search/
 
-Sitemap: https://khizrashahroz.com/sitemap.xml
+Sitemap: https://khizraslittlehome.com/sitemap.xml

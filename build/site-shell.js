@@ -3,18 +3,20 @@
 const path = require("path");
 
 const SITE = {
-  name: "Khizra Shahroz",
-  url: "https://khizrashahroz.com",
+  name: "Khizra's Little Home",
+  // The person behind the site (bylines and author structured data).
+  author: "Khizra",
+  url: "https://khizraslittlehome.com",
   tagline: "Pretty homes, practical ideas, and a strong point of view.",
   description:
-    "Home decor inspiration, cozy room ideas, and color palettes from Khizra Shahroz — for making your home feel beautiful and completely yours.",
+    "Home decor inspiration, cozy room ideas, and color palettes from Khizra's Little Home — for making your home feel beautiful and completely yours.",
   // Contact email shown on the Contact page and in the legal pages.
   email: "khizra.sarwar@gmail.com",
   // Full Pinterest profile URL. Leave empty to hide every Pinterest link/icon site-wide.
   pinterest: "https://www.pinterest.com/KhizraShahroz/",
   // GA4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty to omit the tag.
   gaId: "",
-  ogImage: "/images/hero/hero-blush-1200.jpg",
+  ogImage: "/images/hero/hero-living-room.jpg",
 };
 
 // One canonical set of categories. Articles declare a raw category label;
@@ -100,11 +102,38 @@ const EDITOR_PICKS = [
 // their newest post. The first four are real photography rather than
 // generated images, so they read better at tile size.
 const CATEGORY_COVERS = {
-  "living-room": "expensive-living-room-decor-ideas",
-  bedroom: "cozy-bedroom-ideas",
-  kitchen: "kitchen-counter-decor",
-  bathroom: "small-bathroom-ideas",
+  "living-room": "coastal-living-room-ideas",
+  bedroom: "bedroom-self-expression-ideas",
+  kitchen: "farmhouse-kitchen-ideas",
+  bathroom: "bathroom-paint-colors-fresh-look",
+  "dining-room": "breakfast-nook-ideas",
+  entryway: "diy-mudroom-ideas",
+  "home-office": "home-office-color-guide",
+  "kids-dorm-rooms": "kids-room-design-ideas",
+  "outdoor-garden": "front-yard-landscaping-design",
+  "wall-decor": "gallery-wall-execution-guide",
+  "seasonal-holidays": "fall-wreath-style-guide",
+  entertaining: "party-table-setup-ideas",
+  decorating: "summer-home-decor-refresh",
 };
+
+// Homepage paint chips: one real article per color.
+const PAINT_CHIPS = [
+  { slug: "white-farmhouse-decor-ideas", color: "#F3EFE6", name: "Farmhouse white", note: "Whole home" },
+  { slug: "neutral-bedroom-ideas", color: "#D8C7B0", name: "Quiet neutrals", note: "Bedroom" },
+  { slug: "pink-bedroom-ideas", color: "#E6A9AE", name: "Grown-up pink", note: "Bedroom" },
+  { slug: "gold-bathroom-decor-ideas", color: "#C99A3F", name: "Warm gold", note: "Bathroom" },
+  { slug: "sage-green-bedroom-ideas", color: "#A3B18F", name: "Sage green", note: "Bedroom" },
+  { slug: "green-living-room-ideas", color: "#476B50", name: "Deep green", note: "Living room" },
+  { slug: "blue-farmhouse-living-room-ideas", color: "#6E90B3", name: "Farmhouse blue", note: "Living room" },
+  { slug: "black-kitchen-interior-ideas", color: "#232427", name: "Kitchen black", note: "Kitchen" },
+];
+
+// Bump these when the stylesheet or script changes.
+const ASSETS = { css: "/css/styles.css?v=14", js: "/js/main.js?v=4" };
+const FONT_PRELOADS = ["youngserif-400", "figtree-variable"]
+  .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${f}.woff2" crossorigin>`)
+  .join("\n");
 
 function escapeAttr(s) {
   return String(s)
@@ -170,12 +199,12 @@ const icons = {
 };
 
 const PRIMARY_NAV = [
-  { label: "Home", href: "/" },
-  { label: "Living Room", href: "/living-room/" },
+  { label: "Living room", href: "/living-room/" },
   { label: "Bedroom", href: "/bedroom/" },
   { label: "Kitchen", href: "/kitchen/" },
   { label: "Bathroom", href: "/bathroom/" },
-  { label: "All Ideas", href: "/blog/" },
+  { label: "All ideas", href: "/blog/" },
+  { label: "Start here", href: "/start-here/" },
   { label: "About", href: "/about/" },
 ];
 
@@ -185,9 +214,9 @@ function navLinks(items, current) {
     .join("\n      ");
 }
 
-const wordmark = `<picture><source srcset="/images/brand/logo.avif?v=4" type="image/avif"><source srcset="/images/brand/logo.webp?v=4" type="image/webp"><img src="/images/brand/logo.png?v=4" alt="Khizra Shahroz" width="699" height="100"></picture>`;
+const wordmark = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 30h42v28H11z" fill="#1C2B66"/><path d="M43 9h8v14h-8z" fill="#1C2B66"/><path d="M32 5 61 32H3z" fill="#D8402A"/><path class="win" d="M25 38h14v20H25z" fill="#FFD95A"/></svg><span>Khizra's Little Home</span>`;
 
-function pinterestLink(className, label = "Khizra Shahroz on Pinterest") {
+function pinterestLink(className, label = "Khizra's Little Home on Pinterest") {
   if (!SITE.pinterest) return "";
   return `<a href="${SITE.pinterest}" class="${className}" aria-label="${label}" rel="me noopener" target="_blank">${icons.pinterest}</a>`;
 }
@@ -274,7 +303,7 @@ function footer() {
           </ul>
         </nav>
         <nav aria-label="Site">
-          <p class="footer-col-head">Khizra Shahroz</p>
+          <p class="footer-col-head">Khizra's Little Home</p>
           <ul>
             <li><a href="/about/">About Khizra</a></li>
             <li><a href="/start-here/">Start here</a></li>
@@ -286,7 +315,7 @@ function footer() {
       </div>
 
       <div class="footer-bottom">
-        <p>© ${year} Khizra Shahroz</p>
+        <p>© ${year} Khizra's Little Home</p>
         <div class="legal-links">
           <a href="/privacy/">Privacy Policy</a>
           <a href="/terms/">Terms</a>
@@ -326,16 +355,12 @@ function page({ title, description, canonical, current = "", body, image = SITE.
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-normal-variable.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-normal-variable.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/playfair-italic-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-italic-400.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/caveat-500.woff2" crossorigin>
-<link rel="stylesheet" href="/css/styles.css?v=13">
-<script defer src="/js/main.js?v=3"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/brand/favicon-16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/favicon-180.png?v=3">
+${FONT_PRELOADS}
+<link rel="stylesheet" href="${ASSETS.css}">
+<script defer src="${ASSETS.js}"></script>
 ${analyticsTag()}${ld}${extraHead}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -355,6 +380,9 @@ module.exports = {
   COLOR_IDEAS_SLUGS,
   EDITOR_PICKS,
   CATEGORY_COVERS,
+  PAINT_CHIPS,
+  ASSETS,
+  FONT_PRELOADS,
   icons,
   escapeAttr,
   normalizePosts,

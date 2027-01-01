@@ -317,6 +317,21 @@ const gardenWeddingTipsArticle = require("./article-garden-wedding-planning-tips
 const powderRoomLuxuryArticle = require("./article-powder-room-luxury-elements.js");
 const backyardWeddingCaseArticle = require("./article-backyard-wedding-celebration-case.js");
 const fallWreathStyleGuideArticle = require("./article-fall-wreath-style-guide.js");
+const blackGoldGradArticle = require("./article-black-and-gold-graduation-party-decor-ideas.js");
+const cafeCurtainsArticle = require("./article-cafe-curtains-in-the-kitchen-ideas.js");
+const gradBalloonArticle = require("./article-graduation-balloon-decoration-ideas.js");
+const gradCenterpieceArticle = require("./article-graduation-centerpiece-ideas.js");
+const gradDessertTableArticle = require("./article-graduation-dessert-table-decoration-ideas.js");
+const gradBackdropArticle = require("./article-graduation-party-backdrop-ideas.js");
+const gradPartyDecorArticle = require("./article-graduation-party-decor-ideas.js");
+const gradPhotoBoothArticle = require("./article-graduation-photo-booth-ideas.js");
+const gradTableCenterpieceArticle = require("./article-graduation-table-centerpiece-ideas.js");
+const gradTableDecorArticle = require("./article-graduation-table-decoration-ideas.js");
+const gradWelcomeSignArticle = require("./article-graduation-welcome-sign-ideas.js");
+const japandi2027Article = require("./article-japandi-living-room-ideas-2027.js");
+const pictureLedgeArticle = require("./article-picture-ledge-decorating-ideas.js");
+const smallJapandi2027Article = require("./article-small-japandi-living-room-ideas-2027.js");
+const underBedStorageArticle = require("./article-under-bed-storage-ideas.js");
 const { picture } = require("./picture-helper.js");
 const { generateFormats } = require("./generate-image-formats.js");
 
@@ -3618,6 +3633,126 @@ const longFormPosts = [
     excerpt: "Twenty-two Valentine's Day table decoration ideas, from tall tapers and rose runners to heart plates, fondue tables, floor dinners and floating candles, with the styling rules that keep a table romantic.",
     alt: "Long table with tall ivory taper candles, red and pink roses, and blush fabric running down the center", image: "/images/valentines-day-table-decoration-ideas/hero.jpg",
     bodyHtml: vdayTableDecorArticle.body,
+  },
+  {
+    slug: "black-and-gold-graduation-party-decor-ideas",
+    title: "34 Black and Gold Graduation Party Decor Ideas That Look Polished",
+    category: "Entertaining", readingTime: "14 min read", date: "January 1, 2027",
+    excerpt: "Thirty-four black and gold graduation party ideas covering arches, signs, photo displays, tablescapes, dessert tables, favors and ceiling details, with tips on keeping black and gold looking rich.",
+    alt: "Black and cream balloon arch around a black backdrop with a welcome sign on an easel and a dessert table", image: "/images/black-and-gold-graduation-party-decor-ideas/hero.jpg",
+    bodyHtml: blackGoldGradArticle.body,
+  },
+  {
+    slug: "cafe-curtains-in-the-kitchen-ideas",
+    title: "23 Cafe Curtains in the Kitchen Ideas That Add Charm and Keep the Light",
+    category: "Kitchen", readingTime: "10 min read", date: "January 1, 2027",
+    excerpt: "Twenty-three cafe curtain ideas for the kitchen in gingham, florals, stripes, lace, linen and crochet, with the rod heights, fabric widths and cleaning notes that make them work over a sink.",
+    alt: "Green and white gingham cafe curtain with button tabs in a kitchen with open shelves", image: "/images/cafe-curtains-in-the-kitchen-ideas/hero.jpg",
+    bodyHtml: cafeCurtainsArticle.body,
+  },
+  {
+    slug: "graduation-balloon-decoration-ideas",
+    title: "25 Graduation Balloon Decoration Ideas for Arches, Columns and Letters",
+    category: "Entertaining", readingTime: "10 min read", date: "January 1, 2027",
+    excerpt: "Twenty-five graduation balloon ideas covering garlands, arches, columns, marquee letters and table pieces, with the balloon sizes, helium facts and build order that keep them looking full.",
+    alt: "Cream panel with a name and cap logo and a long gold, pearl, and white balloon garland running down the side", image: "/images/graduation-balloon-decoration-ideas/hero.jpg",
+    bodyHtml: gradBalloonArticle.body,
+  },
+  {
+    slug: "graduation-centerpiece-ideas",
+    title: "17 Graduation Centerpiece Ideas You Can Make in an Afternoon",
+    category: "Entertaining", readingTime: "7 min read", date: "January 1, 2027",
+    excerpt: "Seventeen handmade graduation centerpieces built from jars, books, scrolls, wood slices and fairy lights, with the heights, quantities and prep times you need to finish them in an afternoon.",
+    alt: "Mason jar wrapped in burlap and lace holding black-and-white photos on sticks and baby's breath", image: "/images/graduation-centerpiece-ideas/hero.jpg",
+    bodyHtml: gradCenterpieceArticle.body,
+  },
+  {
+    slug: "graduation-dessert-table-decoration-ideas",
+    title: "25 Graduation Dessert Table Decoration Ideas for a Sweet Display",
+    category: "Entertaining", readingTime: "10 min read", date: "January 1, 2027",
+    excerpt: "Twenty-five graduation dessert table ideas from cupcake towers and candy jars to cookie bars, wagons and sideboards, with notes on heights, quantities, food safety and what to make ahead.",
+    alt: "Black table with a cake, cupcakes, cookies, candy, and chocolate treats with small labels and gold balloons", image: "/images/graduation-dessert-table-decoration-ideas/hero.jpg",
+    bodyHtml: gradDessertTableArticle.body,
+  },
+  {
+    slug: "graduation-party-backdrop-ideas",
+    title: "22 Graduation Party Backdrop Ideas for Photos Guests Will Love",
+    category: "Entertaining", readingTime: "9 min read", date: "January 1, 2027",
+    excerpt: "Twenty-two graduation backdrop ideas for photos, from arches and neon signs to hedge walls, photo boards, curtains and sequin panels, with sizes, lighting and anchoring details for each.",
+    alt: "White arched panel with a black, gold, and cream balloon cluster at the entrance of a patio", image: "/images/graduation-party-backdrop-ideas/hero.jpg",
+    bodyHtml: gradBackdropArticle.body,
+  },
+  {
+    slug: "graduation-party-decor-ideas",
+    title: "20 Graduation Party Decor Ideas That Make the Day Feel Special",
+    category: "Entertaining", readingTime: "8 min read", date: "January 1, 2027",
+    excerpt: "Twenty graduation party decor ideas, from balloon arches and photo walls to dessert tables, lanterns, backyard lounges and marquee letters, with sizing, timing and setup notes for each.",
+    alt: "Black, gold, and silver balloon arch around a Graduation Changes Everything sign above a dessert table", image: "/images/graduation-party-decor-ideas/hero.jpg",
+    bodyHtml: gradPartyDecorArticle.body,
+  },
+  {
+    slug: "graduation-photo-booth-ideas",
+    title: "32 Graduation Photo Booth Ideas for Backdrops, Frames and Props",
+    category: "Entertaining", readingTime: "13 min read", date: "January 1, 2027",
+    excerpt: "Thirty-two graduation photo booth ideas, from arches and sequin walls to chalkboard signs, step-and-repeat banners and frames, with lighting, distance, prop and phone-camera advice.",
+    alt: "White arched panel reading 2026 GRAD with a navy, silver, and white balloon garland and a cap", image: "/images/graduation-photo-booth-ideas/hero.jpg",
+    bodyHtml: gradPhotoBoothArticle.body,
+  },
+  {
+    slug: "graduation-table-centerpiece-ideas",
+    title: "27 Graduation Table Centerpiece Ideas for Every Color Scheme and Budget",
+    category: "Entertaining", readingTime: "11 min read", date: "January 1, 2027",
+    excerpt: "Twenty-seven graduation table centerpiece ideas sorted by what they cost and how long they take, from candy cylinders and photo columns to balloon bouquets, painted jars and floating candles.",
+    alt: "Tall glass cylinder layered with blue, gold, and dark candy and topped with sunflowers and a Congrats Grad cap pick", image: "/images/graduation-table-centerpiece-ideas/hero.jpg",
+    bodyHtml: gradTableCenterpieceArticle.body,
+  },
+  {
+    slug: "graduation-table-decoration-ideas",
+    title: "26 Graduation Table Decoration Ideas for a Party That Feels Put Together",
+    category: "Entertaining", readingTime: "11 min read", date: "January 1, 2027",
+    excerpt: "Twenty-six graduation table decoration ideas in black and gold, navy, natural and casual styles, with the place-setting details, runner sizes and balloon choices that hold a whole table together.",
+    alt: "Black round table with gold chargers, white plates, black name cards, candles, and a grad cap on white roses", image: "/images/graduation-table-decoration-ideas/hero.jpg",
+    bodyHtml: gradTableDecorArticle.body,
+  },
+  {
+    slug: "graduation-welcome-sign-ideas",
+    title: "24 Graduation Welcome Sign Ideas That Greet Guests in Style",
+    category: "Entertaining", readingTime: "10 min read", date: "January 1, 2027",
+    excerpt: "Twenty-four graduation welcome sign ideas in acrylic, wood, chalk and fabric, with sizing, lettering, easel height and placement advice so guests can read the sign from the driveway.",
+    alt: "Cream welcome sign with a graduation cap pattern beside pampas grass and a rose on a gold easel", image: "/images/graduation-welcome-sign-ideas/hero.jpg",
+    bodyHtml: gradWelcomeSignArticle.body,
+  },
+  {
+    slug: "japandi-living-room-ideas-2027",
+    title: "32 Japandi Living Room Ideas for 2027 That Feel Calm, Warm and Lived In",
+    category: "Living Room", readingTime: "13 min read", date: "January 1, 2027",
+    excerpt: "Thirty-two Japandi living room ideas for 2027, from slatted walls, paper lanterns and low sofas to cove lighting, stone, plaster and shoji screens, with the proportions and materials that keep the style warm.",
+    alt: "Living room with wood ceiling beams, a round paper lantern, shoji doors, a cream sofa, and a round wooden coffee table", image: "/images/japandi-living-room-ideas-2027/hero.jpg",
+    bodyHtml: japandi2027Article.body,
+  },
+  {
+    slug: "picture-ledge-decorating-ideas",
+    title: "26 Picture Ledge Decorating Ideas That Make a Gallery Wall Easy to Change",
+    category: "Wall Decor", readingTime: "11 min read", date: "January 1, 2027",
+    excerpt: "Twenty-six picture ledge decorating ideas for living rooms, halls, entries, stairs and bedrooms, with the ledge depths, frame overlaps and spacing that keep a gallery wall neat and easy to swap.",
+    alt: "Two white picture ledges in a hall holding framed family photos in black and white frames", image: "/images/picture-ledge-decorating-ideas/hero.jpg",
+    bodyHtml: pictureLedgeArticle.body,
+  },
+  {
+    slug: "small-japandi-living-room-ideas-2027",
+    title: "20 Small Japandi Living Room Ideas for 2027 That Feel Open and Warm",
+    category: "Living Room", readingTime: "8 min read", date: "January 1, 2027",
+    excerpt: "Twenty small Japandi living room ideas for 2027, from slat dividers and studio zoning to rattan pendants, low tables with storage and built-ins, with measurements for tight rooms.",
+    alt: "Narrow living room with a dark slat divider, a low TV console, an L-shaped sofa, and a wooden coffee table", image: "/images/small-japandi-living-room-ideas-2027/hero.jpg",
+    bodyHtml: smallJapandi2027Article.body,
+  },
+  {
+    slug: "under-bed-storage-ideas",
+    title: "22 Under Bed Storage Ideas That Hide Clutter and Keep the Room Calm",
+    category: "Bedroom", readingTime: "9 min read", date: "January 1, 2027",
+    excerpt: "Twenty-two under bed storage ideas with rolling drawers, crates, clear bins, zip bags and built-in drawers, plus the clearance measurements and what to store in each so nothing gets forgotten.",
+    alt: "Wooden drawer on a bed frame pulled out with folded knit sweaters and a woven rug", image: "/images/under-bed-storage-ideas/hero.jpg",
+    bodyHtml: underBedStorageArticle.body,
   },
 ];
 

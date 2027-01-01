@@ -9,9 +9,11 @@ const {
   COLOR_IDEAS_SLUGS,
   EDITOR_PICKS,
   CATEGORY_COVERS,
+  PAINT_CHIPS,
+  ASSETS,
+  FONT_PRELOADS,
   escapeAttr,
   sortNewest,
-  bgImageSet,
   pictureFromPath,
   pinterestLink,
   header,
@@ -42,7 +44,7 @@ function plural(n, word) {
 /* ---------------- Shared fragments ---------------- */
 
 function metaRow(p) {
-  return `<div class="post-meta-row"><a class="cat-link" href="/${p.categorySlug}/">${p.category}</a><span class="divider" aria-hidden="true">/</span><span class="time">${p.readingTime}</span></div>`;
+  return `<div class="post-meta-row"><a class="cat-link" href="/${p.categorySlug}/">${p.category}</a><span class="divider" aria-hidden="true">·</span><span class="time">${p.readingTime}</span></div>`;
 }
 
 function compactCard(p) {
@@ -80,31 +82,66 @@ function chipBar(activeSlug) {
     </nav>`;
 }
 
-function pageHero({ eyebrow, heading, lede, extra = "" }) {
-  return `<section class="page-hero">
-  <div class="wrap-1240">
-    ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
+function pageHero({ eyebrow, heading, lede, extra = "", photo = null }) {
+  const copy = `${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
     <h1>${heading}</h1>
     ${lede ? `<p class="lede">${lede}</p>` : ""}
-    ${extra}
+    ${extra}`;
+  if (!photo) {
+    return `<section class="page-hero">
+  <div class="wrap-1240">
+    ${copy}
+  </div>
+</section>`;
+  }
+  return `<section class="page-hero page-hero--photo">
+  <div class="wrap-1240 hero-split">
+    <div class="hero-copy">
+    ${copy}
+    </div>
+    <span class="frame">${pictureFromPath(photo, "", { loading: "eager" })}</span>
   </div>
 </section>`;
 }
 
+function coverFor(posts, slug) {
+  const inCat = sortNewest(posts.filter((p) => p.categorySlug === slug));
+  return posts.find((p) => p.slug === CATEGORY_COVERS[slug]) || inCat[0];
+}
+
+// House-shaped tile used for topics and on Start Here.
+function gableTile(href, image, name, note = "") {
+  return `<a href="${href}" class="gable"><span class="frame">${pictureFromPath(image, "")}</span><strong>${name}</strong>${note ? `<small>${note}</small>` : ""}</a>`;
+}
+
 function roomTiles(posts) {
-  return `<div class="room-grid">
-      ${CATEGORIES.map((c) => {
-        const inCat = sortNewest(posts.filter((p) => p.categorySlug === c.slug));
-        const cover = (CATEGORY_COVERS[c.slug] && posts.find((p) => p.slug === CATEGORY_COVERS[c.slug])) || inCat[0];
-        return `<a href="/${c.slug}/" class="room-tile">
-        ${pictureFromPath(cover.image, "")}
-        <span class="label"><strong>${c.name}</strong><span>${plural(inCat.length, "idea")}</span></span>
-      </a>`;
-      }).join("\n      ")}
-      <a href="/blog/" class="room-tile room-tile--all">
-        <span class="label"><strong>Every idea, newest first</strong><span>Browse everything <span aria-hidden="true">→</span></span></span>
-      </a>
+  return `<div class="gables gables--all">
+      ${CATEGORIES.map((c) =>
+        gableTile(`/${c.slug}/`, coverFor(posts, c.slug).image, c.name, plural(posts.filter((p) => p.categorySlug === c.slug).length, "idea"))
+      ).join("\n      ")}
     </div>`;
+}
+
+// The homepage house: every room is a real photo linking to its category.
+function house(posts) {
+  const room = (cls, slug, name, i) =>
+    `<a href="/${slug}/" class="room room--${cls}" style="--i:${i}">${pictureFromPath(coverFor(posts, slug).image, "", { loading: "eager" })}<span class="plate">${name}</span></a>`;
+  return `<nav class="house" aria-label="Rooms in the house">
+      <div class="house-roof">
+        <svg viewBox="0 0 660 176" aria-hidden="true"><path d="M500 22h54v110h-54z" fill="#1C2B66"/><path d="M492 14h70v18h-70z" fill="#131E4A"/><path d="M330 4 660 164v12H0v-12z" fill="#D8402A"/><path d="M0 164h660v12H0z" fill="#B5311E"/></svg>
+        <a href="/kids-dorm-rooms/" class="attic" style="--i:6" tabindex="-1" aria-hidden="true">${pictureFromPath(coverFor(posts, "kids-dorm-rooms").image, "", { loading: "eager" })}</a>
+        <a href="/kids-dorm-rooms/" class="attic-label">Kids &amp;<br>dorm rooms</a>
+      </div>
+      <div class="floors">
+        ${room("a", "bedroom", "Bedroom", 4)}
+        ${room("b", "bathroom", "Bathroom", 5)}
+        ${room("c", "home-office", "Home office", 2)}
+        ${room("d", "dining-room", "Dining room", 3)}
+        ${room("e", "living-room", "Living room", 0)}
+        <a href="/entryway/" class="front-door"><span class="leaf">Entry-<wbr>way</span></a>
+        ${room("f", "kitchen", "Kitchen", 1)}
+      </div>
+    </nav>`;
 }
 
 function searchForm(id = "q", { autofocus = false } = {}) {
@@ -115,37 +152,33 @@ function searchForm(id = "q", { autofocus = false } = {}) {
     </form>`;
 }
 
-function ctaBand(posts) {
+function ctaBand() {
   return `<section class="cta-band" aria-labelledby="cta-title">
   <div class="wrap-1100">
-    <h2 id="cta-title">Not sure where to begin?</h2>
-    <p>Start with a room, pick one idea, and give it a weekend. Every guide here is written to be done, not just admired.</p>
-    <div class="actions">
-      <a href="/start-here/" class="btn-primary">Start here <span class="arrow" aria-hidden="true">→</span></a>
-      <a href="/blog/" class="btn-secondary">Browse all ideas</a>
-      ${SITE.pinterest ? `<a href="${SITE.pinterest}" class="btn-secondary" rel="me noopener" target="_blank">Follow on Pinterest</a>` : ""}
+    <h2 id="cta-title">What are you working on?</h2>
+    <p>Type a room, a color or a season and I'll find you something to try this weekend.</p>
+    ${searchForm("q-home")}
+    <div class="links">
+      <a href="/start-here/" class="btn-underline">New here? Start here</a>
+      ${SITE.pinterest ? `<a href="${SITE.pinterest}" class="btn-underline" rel="me noopener" target="_blank">Follow on Pinterest</a>` : ""}
     </div>
   </div>
 </section>`;
 }
 
-function aboutBand({ heading = "Decorating should feel exciting—not overwhelming.", asH1 = false } = {}) {
+function aboutBand({ heading = "Decorating should feel exciting, not overwhelming.", asH1 = false } = {}) {
   const H = asH1 ? "h1" : "h2";
   return `<section id="about" class="section about" aria-labelledby="about-title">
   <div class="wrap-1240 about-grid">
-    <div class="about-portrait reveal">
-      <div class="photo-slot" role="img" aria-label="Khizra Shahroz outdoors, smiling" style="background-image:${bgImageSet("/images/hero/author-khizra.jpg")};background-size:cover;background-position:center top;"></div>
-      <span class="handwritten-accent" aria-hidden="true">make it yours ♡</span>
-    </div>
-    <div class="reveal">
-      <p class="eyebrow">Meet Khizra</p>
+    <div class="portrait">${pictureFromPath("/images/hero/author-khizra.jpg", "Khizra outdoors, smiling", { loading: asH1 ? "eager" : "lazy" })}</div>
+    <div>
       <${H} id="about-title" class="about-heading">${heading}</${H}>
       <div class="about-copy">
         <p>Hi, I'm Khizra. I believe a beautiful home doesn't have to be complicated, expensive, or perfectly styled all the time.</p>
         <p>I'm here to share the decorating ideas, color combinations, cozy corners, and little details that can make your space feel more like you.</p>
         <p>Whether you're refreshing one room or dreaming up an entirely new home: pretty rooms, practical ideas, and plenty of reasons to redecorate.</p>
       </div>
-      ${asH1 ? "" : `<a href="/about/" class="btn-underline">More about Khizra <span aria-hidden="true">→</span></a>`}
+      ${asH1 ? "" : `<a href="/about/" class="btn-underline">More about me</a>`}
     </div>
   </div>
 </section>`;
@@ -156,140 +189,114 @@ function aboutBand({ heading = "Decorating should feel exciting—not overwhelmi
 function writeHome(DIST, posts) {
   const newest = sortNewest(posts);
   const featured = newest[0];
-  const latest = newest.slice(1, 7);
+  // One new everyday idea per room, so a run of holiday posts can't take over.
+  const holiday = /valentine|christmas|easter|halloween|thanksgiving|new year|mother'?s day|graduation|elf on/i;
+  const latest = ["living-room", "bathroom", "kitchen", "bedroom", "outdoor-garden", "decorating"]
+    .map((slug) => newest.find((p) => p.categorySlug === slug && p.slug !== featured.slug && !holiday.test(p.title)))
+    .filter(Boolean);
   const picks = EDITOR_PICKS.map((s) => posts.find((p) => p.slug === s)).filter(Boolean).slice(0, 5);
-  const [lead, ...gridPicks] = picks;
-  const seasonal = sortNewest(posts.filter((p) => p.categorySlug === "seasonal-holidays")).slice(0, 4);
+  const shown = new Set([featured].concat(latest).map((p) => p.slug));
+  const seasonal = sortNewest(posts.filter((p) => p.categorySlug === "seasonal-holidays" && !shown.has(p.slug))).slice(0, 4);
+  const chips = PAINT_CHIPS.filter((c) => posts.some((p) => p.slug === c.slug));
+  const topics = ["decorating", "wall-decor", "entertaining", "seasonal-holidays"].map((slug) => CATEGORIES.find((c) => c.slug === slug));
+  const garden = CATEGORIES.find((c) => c.slug === "outdoor-garden");
 
   const body = `
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap-1360 hero-grid">
-      <div class="reveal">
-        <p class="eyebrow">Home Decor <span class="dot">•</span> Color <span class="dot">•</span> Seasonal Ideas</p>
-        <h1 id="hero-title">A prettier home starts with a <em>little inspiration.</em></h1>
-        <p class="hero-lede">I'm Khizra. I write room-by-room decorating guides, color ideas, and seasonal inspiration — all meant to be genuinely doable, whatever your budget.</p>
-        <div class="hero-ctas">
-          <a href="/blog/" class="btn-primary">Explore all ideas <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/start-here/" class="btn-text">Start here</a>
+  <section class="street" aria-labelledby="hero-title">
+    <div class="street-grid">
+      <div class="welcome">
+        <h1 id="hero-title">Come on in. Every room is open.</h1>
+        <p>I'm Khizra. Pick a room in the house and I'll show you decorating ideas you can actually do, whatever your budget.</p>
+        <div class="actions">
+          <a href="/start-here/" class="btn-primary">Show me around</a>
+          <a href="/blog/" class="btn-text">See all ideas</a>
         </div>
-        <p class="hero-stats"><span><strong>${CATEGORIES.length}</strong> rooms &amp; topics</span><span><strong>Room-by-room</strong> guides</span><span><strong>Free</strong> to read, always</span></p>
       </div>
-      <div class="hero-image reveal">
-        <div class="deco-circle" aria-hidden="true"></div>
-        <div class="deco-rect" aria-hidden="true"></div>
-        <div class="photo-slot" role="img" aria-label="Blush pink velvet armchair with a soft cushion beside a round side table and floral curtains" style="background-image:${bgImageSet("/images/hero/hero-blush-1200.jpg")};background-size:cover;background-position:center;"></div>
-      </div>
+      ${house(posts)}
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll to explore</span>
-      <span class="arrow" aria-hidden="true">↓</span>
-    </div>
+    <div class="lawn"><a href="/outdoor-garden/"><span>Step outside: porch, patio &amp; garden ideas</span></a></div>
   </section>
 
-  <section id="rooms" class="section rooms" aria-labelledby="rooms-title">
-    <div class="wrap-1360">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Browse by room</p>
-          <h2 id="rooms-title">Which room are we doing?</h2>
-          <p class="subhead">Every guide, sorted by the space it belongs to — pick a room and go.</p>
-        </div>
-        <a href="/blog/" class="btn-underline">See everything <span aria-hidden="true">→</span></a>
-      </div>
-      ${roomTiles(posts)}
-    </div>
-  </section>
-
-  <section id="latest" class="section latest" aria-labelledby="latest-title">
-    <div class="wrap-1360">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Fresh from the blog</p>
-          <h2 id="latest-title">Latest decorating ideas</h2>
-          <p class="subhead">The newest guides, hot off the keyboard.</p>
-        </div>
-        <a href="/blog/" class="btn-underline">View all posts <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="latest-body">
-        <article class="featured-card reveal">
-          <a href="/${featured.slug}/" class="photo-link" tabindex="-1" aria-hidden="true">
-            <div class="photo-slot photo-slot--img">${pictureFromPath(featured.image, featured.alt)}</div>
-          </a>
-          <div>
-            ${metaRow(featured)}
-            <h3><a href="/${featured.slug}/">${featured.title}</a></h3>
-            <p class="excerpt">${featured.excerpt}</p>
-          </div>
-        </article>
-
-        <div class="compact-list reveal">
-          ${latest.map(compactCard).join("\n          ")}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="favorites" class="section favorites" aria-labelledby="top-title">
+  <section id="latest" class="section" aria-labelledby="latest-title">
     <div class="wrap-1240">
-      <div class="favorites-head reveal">
-        <p class="eyebrow">Start with these</p>
-        <h2 id="top-title">Five guides that set the tone for everything here</h2>
-        <p class="subhead">If you only read a handful of posts, make it these — the ideas the rest of the site keeps building on.</p>
+      <div class="section-head">
+        <h2 id="latest-title">New in the house</h2>
+        <a href="/blog/" class="btn-underline">See all ideas</a>
       </div>
-
-      <article class="top-featured reveal">
-        <a href="/${lead.slug}/" class="photo-link" tabindex="-1" aria-hidden="true">
-          <div class="photo-slot photo-slot--img">${pictureFromPath(lead.image, lead.alt)}</div>
+      <article class="lead-story">
+        <a href="/${featured.slug}/" class="photo-link" tabindex="-1" aria-hidden="true">
+          <div class="photo-slot--img">${pictureFromPath(featured.image, featured.alt)}</div>
         </a>
-        <div>
-          <span class="numeral" aria-hidden="true">01</span>
-          <div class="category"><a class="cat-link" href="/${lead.categorySlug}/">${lead.category}</a></div>
-          <h3><a href="/${lead.slug}/">${lead.title}</a></h3>
-          <p class="excerpt">${lead.excerpt}</p>
-          <a href="/${lead.slug}/" class="btn-underline">Read the post <span aria-hidden="true">→</span></a>
+        <div class="copy">
+          ${metaRow(featured)}
+          <h3><a href="/${featured.slug}/">${featured.title}</a></h3>
+          <p class="excerpt">${featured.excerpt}</p>
+          <a href="/${featured.slug}/" class="btn-primary">Read this one</a>
         </div>
       </article>
+      ${cardGrid(latest)}
+    </div>
+  </section>
 
-      <div class="top-grid reveal">
-        ${gridPicks
-          .map(
-            (p, i) => `<article class="top-grid-card">
-          <a href="/${p.slug}/" class="photo-link" tabindex="-1" aria-hidden="true">
-            <div class="photo-slot photo-slot--img">${pictureFromPath(p.image, p.alt)}</div>
-          </a>
-          <div class="row">
-            <span class="numeral" aria-hidden="true">0${i + 2}</span>
-            <div>
-              <div class="category"><a class="cat-link" href="/${p.categorySlug}/">${p.category}</a></div>
-              <h3><a href="/${p.slug}/">${p.title}</a></h3>
-              <p class="time">${p.readingTime}</p>
-            </div>
-          </div>
-        </article>`
-          )
-          .join("\n        ")}
+  <section class="section paint" aria-labelledby="paint-title">
+    <div class="wrap-1240">
+      <div class="section-head">
+        <div>
+          <h2 id="paint-title">Start with a color</h2>
+          <p class="subhead">Pull a paint chip and see whole rooms done in that shade.</p>
+        </div>
+        <a href="/color-ideas/" class="btn-underline">All color ideas</a>
+      </div>
+      <ul class="chips">
+        ${chips.map((c) => `<li><a href="/${c.slug}/" style="--c:${c.color}"><span>${c.name}<small>${c.note}</small></span></a></li>`).join("\n        ")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="topics-title">
+    <div class="wrap-1240">
+      <div class="section-head"><h2 id="topics-title">More around the neighborhood</h2></div>
+      <div class="gables">
+        ${topics.concat([garden]).map((c) => gableTile(`/${c.slug}/`, coverFor(posts, c.slug).image, c.name)).join("\n        ")}
       </div>
     </div>
   </section>
 
-  <section id="seasonal" class="section seasonal" aria-labelledby="seasonal-title">
-    <div class="wrap-1360">
+  <section id="favorites" class="section reads" aria-labelledby="top-title">
+    <div class="wrap-1240 reads-grid">
+      <div>
+        <h2 id="top-title" class="big-h2">If you only read five, read these</h2>
+        <p class="subhead">They cover the thinking the rest of the house is built on: color, proportion, and knowing when to stop.</p>
+      </div>
+      <ul class="reads-list">
+        ${picks
+          .map(
+            (p) => `<li>
+          <a href="/${p.slug}/" class="photo-link" tabindex="-1" aria-hidden="true"><div class="photo-slot--img">${pictureFromPath(p.image, p.alt)}</div></a>
+          <div>${metaRow(p)}<h3><a href="/${p.slug}/">${p.title}</a></h3></div>
+        </li>`
+          )
+          .join("\n        ")}
+      </ul>
+    </div>
+  </section>
+
+  <section id="seasonal" class="section" aria-labelledby="seasonal-title">
+    <div class="wrap-1240">
       <div class="section-head">
         <div>
-          <p class="eyebrow">In season</p>
-          <h2 id="seasonal-title">Decorating for right now</h2>
-          <p class="subhead">Seasonal and holiday ideas that mark the moment without taking over the house.</p>
+          <h2 id="seasonal-title">In season right now</h2>
+          <p class="subhead">Holiday and seasonal ideas that mark the moment without taking over the house.</p>
         </div>
-        <a href="/seasonal-holidays/" class="btn-underline">All seasonal ideas <span aria-hidden="true">→</span></a>
+        <a href="/seasonal-holidays/" class="btn-underline">All seasonal ideas</a>
       </div>
-      ${cardGrid(seasonal, "season-grid reveal")}
+      ${cardGrid(seasonal, "season-grid")}
     </div>
   </section>
 
   ${aboutBand()}
 
-  ${ctaBand(posts)}`;
+  ${ctaBand()}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -309,7 +316,7 @@ function writeHome(DIST, posts) {
       {
         "@type": "Person",
         "@id": `${SITE.url}/#khizra`,
-        name: SITE.name,
+        name: SITE.author,
         jobTitle: "Home Decor Writer & Interior Stylist",
         url: `${SITE.url}/about/`,
         image: `${SITE.url}/images/hero/author-khizra.jpg`,
@@ -318,7 +325,7 @@ function writeHome(DIST, posts) {
       {
         "@type": "Blog",
         "@id": `${SITE.url}/#blog`,
-        name: "Khizra Shahroz Home Decor Journal",
+        name: "Khizra's Little Home Journal",
         url: `${SITE.url}/blog/`,
         publisher: { "@id": `${SITE.url}/#khizra` },
       },
@@ -329,13 +336,12 @@ function writeHome(DIST, posts) {
     DIST,
     "",
     page({
-      title: "Khizra Shahroz — Pretty homes, practical ideas, and a strong point of view",
+      title: "Khizra's Little Home — Pretty homes, practical ideas, and a strong point of view",
       description: SITE.description,
       canonical: `${SITE.url}/`,
       current: "/",
       body,
       jsonLd,
-      extraHead: `<link rel="preload" as="image" type="image/avif" href="/images/hero/hero-blush-1200.avif" fetchpriority="high">\n`,
     })
   );
 }
@@ -346,13 +352,12 @@ function writeBlog(DIST, posts) {
   const all = sortNewest(posts);
   const body = `
 ${pageHero({
-  eyebrow: "From the blog",
   heading: "All decorating ideas",
   lede: "Every guide, newest first — decor, color, and seasonal inspiration for making your home feel like you.",
-  extra: chipBar("blog"),
 })}
-<section class="section latest">
-  <div class="wrap-1360">
+${chipBar("blog")}
+<section class="section listing">
+  <div class="wrap-1240">
     ${cardGrid(all)}
   </div>
 </section>`;
@@ -360,8 +365,8 @@ ${pageHero({
     DIST,
     "blog",
     page({
-      title: "All Decorating Ideas — Khizra Shahroz",
-      description: "Every home decor article from Khizra Shahroz — decorating guides, color palettes, and seasonal ideas, sorted newest first.",
+      title: "All Decorating Ideas — Khizra's Little Home",
+      description: "Every home decor article from Khizra's Little Home — decorating guides, color palettes, and seasonal ideas, sorted newest first.",
       canonical: `${SITE.url}/blog/`,
       current: "/blog/",
       body,
@@ -377,10 +382,11 @@ ${pageHero({
   eyebrow: `${plural(inCat.length, "guide")}`,
   heading: `${c.name} ideas`,
   lede: c.blurb,
-  extra: chipBar(c.slug),
+  photo: coverFor(posts, c.slug).image,
 })}
-<section class="section latest">
-  <div class="wrap-1360">
+${chipBar(c.slug)}
+<section class="section listing">
+  <div class="wrap-1240">
     ${cardGrid(inCat)}
   </div>
 </section>`;
@@ -388,8 +394,8 @@ ${pageHero({
       DIST,
       c.slug,
       page({
-        title: `${c.name} Ideas — Khizra Shahroz`,
-        description: `${c.blurb} ${plural(inCat.length, "decorating guide")} from Khizra Shahroz.`,
+        title: `${c.name} Ideas — Khizra's Little Home`,
+        description: `${c.blurb} ${plural(inCat.length, "decorating guide")} from Khizra's Little Home.`,
         canonical: `${SITE.url}/${c.slug}/`,
         current: `/${c.slug}/`,
         body,
@@ -406,10 +412,10 @@ ${pageHero({
   eyebrow: `${plural(picked.length, "guide")}`,
   heading: "Color ideas",
   lede: "Paint colors, palettes, and the rooms that prove them — from calm neutrals and sage greens to moody blacks and blush pinks.",
-  extra: chipBar("color-ideas"),
 })}
-<section class="section latest">
-  <div class="wrap-1360">
+${chipBar("color-ideas")}
+<section class="section listing">
+  <div class="wrap-1240">
     ${cardGrid(picked)}
   </div>
 </section>`;
@@ -417,8 +423,8 @@ ${pageHero({
     DIST,
     "color-ideas",
     page({
-      title: "Color Ideas — Khizra Shahroz",
-      description: "Paint colors, palettes, and color-led room ideas from Khizra Shahroz — neutrals, greens, pinks, blues, blacks, and the rooms that make them work.",
+      title: "Color Ideas — Khizra's Little Home",
+      description: "Paint colors, palettes, and color-led room ideas from Khizra's Little Home — neutrals, greens, pinks, blues, blacks, and the rooms that make them work.",
       canonical: `${SITE.url}/color-ideas/`,
       current: "/color-ideas/",
       body,
@@ -443,7 +449,6 @@ function writeSearch(DIST, posts) {
 
   const body = `
 ${pageHero({
-  eyebrow: "Search",
   heading: "Find an idea",
   lede: "Search every decorating guide by room, color, style, or season.",
   extra: searchForm("q", { autofocus: true }),
@@ -460,8 +465,8 @@ ${pageHero({
     DIST,
     "search",
     page({
-      title: "Search — Khizra Shahroz",
-      description: `Search every decorating guide on Khizra Shahroz by room, color, style, or season.`,
+      title: "Search — Khizra's Little Home",
+      description: `Search every decorating guide on Khizra's Little Home by room, color, style, or season.`,
       canonical: `${SITE.url}/search/`,
       current: "/search/",
       body,
@@ -473,7 +478,6 @@ ${pageHero({
 function writeNotFound(DIST, posts) {
   const body = `
 ${pageHero({
-  eyebrow: "404",
   heading: "That page isn't here.",
   lede: "It may have moved, or the link had a typo. Search for what you were after, or pick a room below.",
   extra: searchForm("q404"),
@@ -483,7 +487,6 @@ ${pageHero({
     ${chipBar("")}
     <div class="section-head" style="margin-top:clamp(40px,5vw,64px)">
       <div>
-        <p class="eyebrow">Or start with these</p>
         <h2>Reader favorites</h2>
       </div>
     </div>
@@ -493,7 +496,7 @@ ${pageHero({
   fs.writeFileSync(
     path.join(DIST, "404.html"),
     page({
-      title: "Page not found — Khizra Shahroz",
+      title: "Page not found — Khizra's Little Home",
       description: "That page isn't here — search the site or browse by room.",
       canonical: `${SITE.url}/404.html`,
       body,
@@ -526,8 +529,8 @@ ${aboutBand({ asH1: true })}
     DIST,
     "about",
     page({
-      title: "About Khizra — Khizra Shahroz",
-      description: "Meet Khizra Shahroz, the home decor writer behind pretty rooms, practical ideas, and a strong point of view.",
+      title: "About Khizra — Khizra's Little Home",
+      description: "Meet Khizra, the home decor writer behind pretty rooms, practical ideas, and a strong point of view.",
       canonical: `${SITE.url}/about/`,
       current: "/about/",
       body,
@@ -540,7 +543,6 @@ function writeStartHere(DIST, posts) {
   const picks = EDITOR_PICKS.map((s) => posts.find((p) => p.slug === s)).filter(Boolean).slice(0, 5);
   const body = `
 ${pageHero({
-  eyebrow: "New here?",
   heading: "Start here.",
   lede: "A short path through the site if you've just arrived: pick your room, read a handful of guides, and leave with one thing to actually do this weekend.",
 })}
@@ -548,7 +550,7 @@ ${pageHero({
   <div class="wrap-1360">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Step one</p>
+        <p class="eyebrow">First</p>
         <h2>Pick the room you're thinking about</h2>
         <p class="subhead">Each room has its own collection of guides, newest first.</p>
       </div>
@@ -560,7 +562,7 @@ ${pageHero({
   <div class="wrap-1360">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Step two</p>
+        <p class="eyebrow">Then</p>
         <h2>Read these five first</h2>
         <p class="subhead">They cover the thinking — color, proportion, restraint — that the rest of the site builds on.</p>
       </div>
@@ -570,7 +572,7 @@ ${pageHero({
 </section>
 <section class="section prose">
   <div class="wrap-1240">
-    <h2>Step three: do one thing</h2>
+    <h2>After that, do one thing</h2>
     <p>Don't try to redo a whole room from one article. Pick a single idea — a new lamp, a rearranged shelf, a different paint color — and finish that. Small, finished changes add up faster than big, half-started ones.</p>
     <h2>Looking for something specific?</h2>
     <p>Use the <a href="/search/">search page</a> for a room, color, style, or season, or browse <a href="/color-ideas/">color ideas</a> and <a href="/seasonal-holidays/">seasonal decorating</a> directly.</p>
@@ -580,8 +582,8 @@ ${pageHero({
     DIST,
     "start-here",
     page({
-      title: "Start Here — Khizra Shahroz",
-      description: "New to Khizra Shahroz? Pick your room, read five foundational guides, and leave with one thing to do this weekend.",
+      title: "Start Here — Khizra's Little Home",
+      description: "New to Khizra's Little Home? Pick your room, read five foundational guides, and leave with one thing to do this weekend.",
       canonical: `${SITE.url}/start-here/`,
       current: "/start-here/",
       body,
@@ -592,7 +594,6 @@ ${pageHero({
 function writeContact(DIST) {
   const body = `
 ${pageHero({
-  eyebrow: "Contact",
   heading: "Get in touch",
   lede: "Questions about a post, collaboration ideas, or just want to say hi? Email is the best way to reach me.",
 })}
@@ -601,7 +602,7 @@ ${pageHero({
     <div class="contact-card">
       <p class="contact-label">Email</p>
       <a class="contact-email" href="mailto:${SITE.email}">${SITE.email}</a>
-      <a href="mailto:${SITE.email}?subject=Hello%20from%20khizrashahroz.com" class="btn-primary">Write to me <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="mailto:${SITE.email}?subject=Hello%20from%20khizraslittlehome.com" class="btn-primary">Write to me <span class="arrow" aria-hidden="true">→</span></a>
       ${SITE.pinterest ? `<p class="contact-alt">You can also find me on <a href="${SITE.pinterest}" rel="me noopener" target="_blank">Pinterest</a>.</p>` : ""}
     </div>
     <h2>Brands and collaborations</h2>
@@ -614,8 +615,8 @@ ${pageHero({
     DIST,
     "contact",
     page({
-      title: "Contact — Khizra Shahroz",
-      description: "Get in touch with Khizra Shahroz — questions, collaboration ideas, corrections, or just to say hi.",
+      title: "Contact — Khizra's Little Home",
+      description: "Get in touch with Khizra's Little Home — questions, collaboration ideas, corrections, or just to say hi.",
       canonical: `${SITE.url}/contact/`,
       current: "/contact/",
       body,
@@ -636,7 +637,7 @@ ${pageHero({ heading: "Privacy Policy", lede: `Last updated ${LEGAL_UPDATED}.` }
 
     <h2>What this site collects</h2>
     <h3>Analytics</h3>
-    <p>khizrashahroz.com uses Google Analytics to understand which pages are read and how visitors find the site. Google Analytics sets cookies and collects standard, non-identifying information such as the pages you visit, how long you stay, the type of device and browser you use, and your approximate (city-level) location. This data is aggregated and is not used to identify you personally.</p>
+    <p>khizraslittlehome.com uses Google Analytics to understand which pages are read and how visitors find the site. Google Analytics sets cookies and collects standard, non-identifying information such as the pages you visit, how long you stay, the type of device and browser you use, and your approximate (city-level) location. This data is aggregated and is not used to identify you personally.</p>
     <h3>Email</h3>
     <p>If you email me through the <a href="/contact/">contact page</a>, I'll have your email address and whatever you choose to write. It's used only to reply to you and is never added to a mailing list or shared.</p>
     <h3>Nothing else</h3>
@@ -674,8 +675,8 @@ ${pageHero({ heading: "Privacy Policy", lede: `Last updated ${LEGAL_UPDATED}.` }
     DIST,
     "privacy",
     page({
-      title: "Privacy Policy — Khizra Shahroz",
-      description: "What khizrashahroz.com collects, how it's used, and the choices you have.",
+      title: "Privacy Policy — Khizra's Little Home",
+      description: "What khizraslittlehome.com collects, how it's used, and the choices you have.",
       canonical: `${SITE.url}/privacy/`,
       current: "/privacy/",
       body,
@@ -688,7 +689,7 @@ function writeTerms(DIST) {
 ${pageHero({ heading: "Terms of Use", lede: `Last updated ${LEGAL_UPDATED}.` })}
 <section class="section prose">
   <div class="wrap-1240">
-    <p>By using khizrashahroz.com you agree to these terms. They're short and in plain English on purpose.</p>
+    <p>By using khizraslittlehome.com you agree to these terms. They're short and in plain English on purpose.</p>
 
     <h2>Using the content</h2>
     <p>You're welcome to read, link to, and share the articles here for personal, non-commercial use. Please don't republish full articles, or reproduce the text or original images, without permission. Short quotes with a link back are always fine.</p>
@@ -719,8 +720,8 @@ ${pageHero({ heading: "Terms of Use", lede: `Last updated ${LEGAL_UPDATED}.` })}
     DIST,
     "terms",
     page({
-      title: "Terms of Use — Khizra Shahroz",
-      description: "The plain-English terms for using khizrashahroz.com.",
+      title: "Terms of Use — Khizra's Little Home",
+      description: "The plain-English terms for using khizraslittlehome.com.",
       canonical: `${SITE.url}/terms/`,
       current: "/terms/",
       body,
@@ -734,7 +735,7 @@ ${pageHero({ heading: "Affiliate Disclosure", lede: `Last updated ${LEGAL_UPDATE
 <section class="section prose">
   <div class="wrap-1240">
     <p><strong>As an Amazon Associate, I earn from qualifying purchases.</strong></p>
-    <p>Some articles on khizrashahroz.com include links to products on Amazon. If you click one of those links and buy something, Amazon may pay this site a small commission. The price you pay is exactly the same whether you use the link or not.</p>
+    <p>Some articles on khizraslittlehome.com include links to products on Amazon. If you click one of those links and buy something, Amazon may pay this site a small commission. The price you pay is exactly the same whether you use the link or not.</p>
 
     <h2>How to spot them</h2>
     <p>Affiliate links appear as product links or "shop" buttons inside articles. They always lead to a retailer's site. Plain links to other articles, Pinterest sources, or other websites are not affiliate links.</p>
@@ -753,8 +754,8 @@ ${pageHero({ heading: "Affiliate Disclosure", lede: `Last updated ${LEGAL_UPDATE
     DIST,
     "disclosure",
     page({
-      title: "Affiliate Disclosure — Khizra Shahroz",
-      description: "How affiliate links work on khizrashahroz.com, and what they do and don't change.",
+      title: "Affiliate Disclosure — Khizra's Little Home",
+      description: "How affiliate links work on khizraslittlehome.com, and what they do and don't change.",
       canonical: `${SITE.url}/disclosure/`,
       current: "/disclosure/",
       body,
@@ -764,21 +765,62 @@ ${pageHero({ heading: "Affiliate Disclosure", lede: `Last updated ${LEGAL_UPDATE
 
 /* ---------------- Articles ---------------- */
 
-function writeLongPost(DIST, post) {
+// Adds ids to the article's h2s and returns a contents list for them.
+function withToc(bodyHtml) {
+  const seen = new Set(["main"]);
+  const items = [];
+  const html = bodyHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    const base = text.replace(/&[#\w]+;/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "section";
+    let id = base;
+    for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
+    seen.add(id);
+    items.push(`<li><a href="#${id}">${text}</a></li>`);
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  if (items.length < 3) return { html, toc: "" };
+  return {
+    html,
+    toc: `<details class="toc" data-toc><summary>In this post</summary><ol>${items.join("")}</ol></details>`,
+  };
+}
+
+function articleBody(bodyHtml) {
+  const { html, toc } = withToc(bodyHtml);
+  return `<div class="wrap-1240${toc ? " with-toc" : ""}">
+    ${toc}
+    <div class="article-body">
+    ${html}
+    </div>
+  </div>`;
+}
+
+// Three neighbours from the same category, so every post links onward.
+function related(post, posts) {
+  const inCat = sortNewest(posts.filter((p) => p.categorySlug === post.categorySlug));
+  const at = inCat.findIndex((p) => p.slug === post.slug);
+  const next = [1, 2, 3].map((n) => inCat[(at + n) % inCat.length]).filter((p, i, a) => p.slug !== post.slug && a.indexOf(p) === i);
+  return `<section class="section related" aria-labelledby="related-title">
+  <div class="wrap-1240">
+    <div class="section-head"><h2 id="related-title">While you're in this room</h2><a href="/${post.categorySlug}/" class="btn-underline">All ${post.category.toLowerCase()} ideas</a></div>
+    ${cardGrid(next)}
+  </div>
+</section>`;
+}
+
+function writeLongPost(DIST, post, posts) {
   const body = `
 <section class="page-hero">
   <div class="wrap-1240">
-    <p class="breadcrumb"><a href="/blog/">Blog</a> / <a href="/${post.categorySlug}/">${post.category}</a></p>
+    <p class="breadcrumb"><a href="/${post.categorySlug}/">${post.category}</a> · ${post.readingTime}</p>
     <h1>${post.title}</h1>
     <p class="lede">${post.excerpt}</p>
   </div>
 </section>
 <article class="section prose">
-  <div class="wrap-1240">
-    ${post.bodyHtml}
-    <p class="post-footer-links"><a href="/${post.categorySlug}/" class="btn-underline">More ${post.category.toLowerCase()} ideas <span aria-hidden="true">→</span></a> <a href="/blog/" class="btn-underline">All posts <span aria-hidden="true">→</span></a></p>
-  </div>
-</article>`;
+  ${articleBody(post.bodyHtml)}
+</article>
+${related(post, posts)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -787,14 +829,14 @@ function writeLongPost(DIST, post) {
     image: `${SITE.url}${post.image}`,
     url: `${SITE.url}/${post.slug}/`,
     mainEntityOfPage: `${SITE.url}/${post.slug}/`,
-    author: { "@type": "Person", name: SITE.name, url: `${SITE.url}/about/` },
-    publisher: { "@type": "Person", name: SITE.name, url: `${SITE.url}/` },
+    author: { "@type": "Person", name: SITE.author, url: `${SITE.url}/about/` },
+    publisher: { "@type": "Organization", name: SITE.name, url: `${SITE.url}/` },
   };
   writePage(
     DIST,
     post.slug,
     page({
-      title: `${post.title} — Khizra Shahroz`,
+      title: `${post.title} — Khizra's Little Home`,
       description: post.excerpt,
       canonical: `${SITE.url}/${post.slug}/`,
       body,
@@ -845,15 +887,28 @@ Sitemap: ${SITE.url}/sitemap.xml
 // Pages whose article body isn't in this build (created directly on the
 // server) still need the current header, drawer and footer. Swap only the
 // shared chrome and asset versions; the <main> content is left untouched.
-function refreshExternalChrome(DIST, slug) {
+function refreshExternalChrome(DIST, slug, posts) {
   const file = path.join(DIST, slug, "index.html");
   if (!fs.existsSync(file)) return;
   let html = fs.readFileSync(file, "utf8");
   html = html
     .replace(/<header class="site-header">[\s\S]*?(?=<main id="main">)/, header("") + "\n")
     .replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, footer())
-    .replace(/\/css\/styles\.css\?v=\d+/, "/css/styles.css?v=13")
-    .replace(/\/js\/main\.js\?v=\d+/, "/js/main.js?v=3");
+    .replace(/\/css\/styles\.css\?v=\d+/, ASSETS.css)
+    .replace(/\/js\/main\.js\?v=\d+/, ASSETS.js)
+    .replace(/(\/images\/brand\/favicon-\d+\.png)(\?v=\d+)?/g, "$1?v=3")
+    .replace(/(<link rel="preload" as="font"[^>]*>\s*)+/, FONT_PRELOADS + "\n");
+  // First run only: wrap the hand-made body the way build articles are wrapped.
+  if (!html.includes('class="article-body"')) {
+    html = html.replace(
+      /(<article class="section prose">)\s*<div class="wrap-1240">([\s\S]*?)<\/div>\s*<\/article>/,
+      (m, open, inner) => `${open}\n  ${articleBody(inner.trim())}\n</article>`
+    );
+  }
+  const post = posts.find((p) => p.slug === slug);
+  html = html
+    .replace(/<p class="breadcrumb">[\s\S]*?<\/p>/, `<p class="breadcrumb"><a href="/${post.categorySlug}/">${post.category}</a> · ${post.readingTime}</p>`)
+    .replace(/<\/article>\s*(<section class="section related"[\s\S]*?<\/section>\s*)?<\/main>/, () => `</article>\n${related(post, posts)}\n</main>`);
   if (!html.includes('name="p:domain_verify"')) {
     html = html.replace(
       /(<meta name="viewport"[^>]*>)/,
@@ -869,8 +924,8 @@ function refreshExternalChrome(DIST, slug) {
 // be regenerated (their metadata is still used for listings).
 function build({ DIST, allPosts, externalSlugs }) {
   ensureDir(DIST);
-  allPosts.filter((p) => !externalSlugs.has(p.slug)).forEach((p) => writeLongPost(DIST, p));
-  externalSlugs.forEach((slug) => refreshExternalChrome(DIST, slug));
+  allPosts.filter((p) => !externalSlugs.has(p.slug)).forEach((p) => writeLongPost(DIST, p, allPosts));
+  externalSlugs.forEach((slug) => refreshExternalChrome(DIST, slug, allPosts));
   writeHome(DIST, allPosts);
   writeBlog(DIST, allPosts);
   writeCategoryPages(DIST, allPosts);
